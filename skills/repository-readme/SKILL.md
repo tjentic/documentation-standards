@@ -1,5 +1,5 @@
 ---
-name: apply-documentation-standards
+name: repository-readme
 description: Apply the repository README convention when writing or reviewing a root README, or moving setup instructions and examples into task guides.
 ---
 

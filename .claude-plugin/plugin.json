@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "documentation-standards",
+  "name": "documentation",
   "description": "Write and review repository READMEs and their task guides.",
   "author": {
     "name": "Tommy Seery"
