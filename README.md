@@ -1,9 +1,14 @@
 # Documentation standards
 
-Write and review a repository README that tells visitors what the project
-does, how to start, and where to find help with a task.
-[Read the README convention](standards/convention/repository-readme.md).
+Write and review the pages people read in a repository: the root README and its
+task guides, design and decision pages, and the diagrams on them.
+
+| Convention | Skill |
+| --- | --- |
+| [Repository README](standards/convention/repository-readme.md) | `documentation:repository-readme` |
+| [Page layout](standards/convention/page-layout.md) | `documentation:page-layout` |
+| [Diagram](standards/convention/diagram.md) | `documentation:diagram` |
 
 In a project with the plugin enabled, ask Claude Code or Codex to review the
 root README using `documentation:repository-readme`.
-[Enable the plugin](docs/enable-plugin/README.md) · [Read the skill](skills/repository-readme/SKILL.md)
+[Enable the plugin](docs/enable-plugin/README.md) · [Read the skills](skills/)

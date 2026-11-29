@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python -I \"${CLAUDE_PLUGIN_ROOT}/hooks/load_conventions.py\" repository-readme"
+            "command": "python -I \"${CLAUDE_PLUGIN_ROOT}/hooks/load_conventions.py\" repository-readme diagram page-layout"
           }
         ]
       }
