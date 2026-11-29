@@ -43,11 +43,10 @@ Sort a rule by the cost of missing it:
 | --- | --- |
 | Generic, consulted while doing the work | A shared skill loaded on demand |
 | Project-specific and expensive to miss silently | The project's always-loaded instructions |
-| Cross-project and always applicable | The publisher that owns the subject, selected by every project that needs it |
+| Cross-project and always applicable | The owning publisher |
 
 Keep scratch analyses, investigation prompts, and handoff notes where the
-project puts working files, and delete each once spent. Never keep a lasting
-rule in machine-local files or agent memory: they bind one profile on one
-machine.
+project puts working files, and delete each once spent. A lasting rule never
+goes in agent memory.
 
 Source: TJ Agents core engineering:docs.
