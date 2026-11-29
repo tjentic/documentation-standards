@@ -12,7 +12,10 @@ README you want reviewed.
 
 ## Install from a registered marketplace
 
-Use the name of a marketplace that lists this plugin in place of `MARKETPLACE`.
+This repository publishes the `tjentic-documentation` marketplace for both
+hosts. Register it with `claude plugin marketplace add tjentic/documentation-standards`
+or `codex plugin marketplace add https://github.com/tjentic/documentation-standards.git`,
+or use another marketplace that lists this plugin, in place of `MARKETPLACE`.
 The session hook requires Python 3 on the host's `python` command, and on
 Windows the `pythonw` executable supplied with it.
 
