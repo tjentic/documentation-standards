@@ -1,0 +1,16 @@
+[project]
+name = "check-docs"
+version = "0.1.0"
+description = "Check that a repository's Markdown links resolve and its instruction files are reachable"
+requires-python = ">=3.12"
+dependencies = [
+    "markdown-it-py>=4.3.0",
+    "mdit-py-plugins>=0.7.0",
+]
+
+[project.scripts]
+check-docs = "check_docs.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.1,<0.14"]
+build-backend = "uv_build"
