@@ -29,8 +29,18 @@ convention](../repository-readme/SKILL.md) describes.
 
 The source is `diagrams/<name>.dot` beside the page that shows it. The command
 `render-diagrams` writes `<name>-light.svg` and `<name>-dark.svg` next to it, and
-both SVGs are committed. [Set up the command](../../docs/render-diagrams/README.md)
-once per repository. The page embeds both, tagged for the theme that shows each:
+both SVGs are committed. Install Graphviz (`dot` on `PATH`), then run it from the
+repository root, with a full commit hash from `tjentic/documentation-standards`
+in place of `COMMIT`:
+
+```sh
+uv tool run --from "git+https://github.com/tjentic/documentation-standards.git@COMMIT#subdirectory=packages/render-diagrams" render-diagrams --root .
+```
+
+Add `--check` in CI. It writes nothing and fails when a committed SVG is missing
+or differs from a fresh render, ignoring coordinates, which vary with the
+installed fonts and Graphviz release. The page embeds both SVGs, tagged for the
+theme that shows each:
 
 ```markdown
 ![What the diagram shows](diagrams/orders-light.svg#gh-light-mode-only)
