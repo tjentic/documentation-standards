@@ -5,7 +5,27 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python -I \"${CLAUDE_PLUGIN_ROOT}/hooks/load_conventions.py\" repository-readme diagram page-layout guidance"
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/bin/tj_hook",
+            "args": [
+              "--",
+              "python",
+              "-I",
+              "${CLAUDE_PLUGIN_ROOT}/hooks/load_markdown.py",
+              "repository-readme",
+              "diagram"
+            ]
+          },
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/bin/tj_hook",
+            "args": [
+              "--",
+              "python",
+              "-I",
+              "${CLAUDE_PLUGIN_ROOT}/hooks/load_markdown.py",
+              "page-layout",
+              "guidance"
+            ]
           }
         ]
       }

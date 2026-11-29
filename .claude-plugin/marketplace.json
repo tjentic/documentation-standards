@@ -1,0 +1,5 @@
+{
+  "name": "tjentic-documentation",
+  "owner": { "name": "TJentic" },
+  "plugins": [{ "name": "documentation", "source": "./" }]
+}

@@ -12,8 +12,12 @@ README you want reviewed.
 
 ## Install from a registered marketplace
 
-Use the name of a marketplace that lists this plugin in place of `MARKETPLACE`.
-The session hook requires Python 3 on the host's `python` command.
+This repository publishes the `tjentic-documentation` marketplace for both
+hosts. Register it with `claude plugin marketplace add tjentic/documentation-standards`
+or `codex plugin marketplace add https://github.com/tjentic/documentation-standards.git`,
+or use another marketplace that lists this plugin, in place of `MARKETPLACE`.
+The session hook requires Python 3 on the host's `python` command, and on
+Windows the `pythonw` executable supplied with it.
 
 - **Claude Code.** In the consuming project, run
   `claude plugin install documentation@MARKETPLACE --scope local`.
@@ -26,6 +30,6 @@ The session hook requires Python 3 on the host's `python` command.
   prompt or `/hooks`. Start or resume a session and select
   `documentation:repository-readme` from the skill picker.
 
-The enabled plugin supplies its [conventions](../../standards/convention/)
-at session start. Its [skills](../../skills/) guide a README, page layout,
-diagram, guidance or documentation review change.
+Each convention lives in full in its [skill](../../skills/), which guides a
+README, page layout, diagram, guidance or documentation review change. The
+enabled plugin also sends the convention skills' text at session start.
