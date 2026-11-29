@@ -59,6 +59,7 @@ goes in agent memory.
 For each rule in the change, name the one document that owns it and check that
 every other mention links to it. Check that nothing durable cites a plan, phase,
 or ticket, and that every instruction file is reachable by link or import from
-something that loads it.
+something that loads it. `check-docs`, published by documentation-standards,
+checks reachability and dead links in CI.
 
 Source: TJ Agents core engineering:docs.
