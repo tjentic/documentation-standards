@@ -1,9 +1,9 @@
 # Repository README
 
-Write the root `README.md` for a first-time visitor, a person or an AI. Open with the title and one sentence on what the
-project does. Directly under them, before any other section, draw the project as
-a [diagram](diagram.md): its boundary, what runs inside it, and what it talks to
-outside it.
+Write the root `README.md` for a first-time visitor, a person or an AI. Open
+with the title and one sentence on what the project does. Directly under them,
+before any other section, draw the project as a [diagram](diagram.md): its
+boundary, what runs inside it, and what it talks to outside it.
 
 Show the boundary as a named `subgraph`, the parts that run inside it as nodes
 in it, and the people, services, and stores it talks to outside it. Label each
