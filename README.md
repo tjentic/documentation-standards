@@ -31,7 +31,8 @@ startup.
 
 In a project with the plugin enabled, ask Claude Code or Codex to review the
 root README using `documentation:repository-readme`.
-[Enable the plugin](docs/enable-plugin/README.md) · [Read the skills](skills/)
+[Enable the plugin](docs/enable-plugin/README.md) · [Read the skills](skills/) ·
+[Check links in CI](docs/check-links/README.md)
 
 ## Update the session hook
 
