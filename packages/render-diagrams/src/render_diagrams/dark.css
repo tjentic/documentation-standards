@@ -1,0 +1,11 @@
+/* Dark-theme colours for the classes a diagram's .dot source assigns. The
+   source sets the light colours; this sheet restyles the containers and edges
+   and leaves the blue (inside) and yellow (outside) nodes as they are. */
+.boundary > polygon { fill: #0C2D6B; stroke: #58A6FF; }
+.boundary > text { fill: #C9E2FF; }
+.group > polygon { fill: #0D1117; stroke: #8B949E; }
+.group > text { fill: #E6EDF3; }
+.inside > polygon { stroke: #58A6FF; }
+.flow > path { stroke: #8B949E; }
+.flow > polygon { fill: #8B949E; stroke: #8B949E; }
+.flow > text { fill: #C9D1D9; }

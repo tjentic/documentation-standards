@@ -10,7 +10,7 @@ with the title and one sentence on what the project does. Directly under them,
 before any other section, draw the project as a [diagram](../diagram/SKILL.md): its
 boundary, what runs inside it, and what it talks to outside it.
 
-Show the boundary as a named `subgraph`, the parts that run inside it as nodes
+Show the boundary as a named `cluster`, the parts that run inside it as nodes
 in it, and the people, services, and stores it talks to outside it. Label each
 edge with what moves, so a reader sees which side starts the exchange. Name each
 box by the word the prose and the code use. Colour inside against outside as the
@@ -19,20 +19,10 @@ boundary or adds or removes a part or an outside dependency.
 
 Why: a reader who sees only the diagram should get the project's shape right
 before reading any detail. A wrong first picture misleads everything after it,
-and an AI builds its model of the project from what it reads first. Mermaid
-source is text, so a person and an AI see the same shape.
-
-```mermaid
-flowchart TB
-    Dev[Developer]:::outside -->|1 submits an order| API
-    subgraph Svc[Order service]
-        API[HTTP API]:::inside -->|2 queues it| W[Worker]:::inside
-        W -->|3 stores it| DB[(Orders database)]:::inside
-    end
-    W -->|4 publishes an event| Bus[[order-created topic]]:::outside
-    classDef inside fill:#1F6FEB,stroke:#0B3D91,color:#FFFFFF
-    classDef outside fill:#F2CC60,stroke:#9A6700,color:#1F2328
-```
+and an AI builds its model of the project from what it reads first. The diagram's
+source is text, so a person and an AI see the same shape. The
+[diagram convention](../diagram/SKILL.md) shows a boundary picture, its source,
+and how to embed it.
 
 After the diagram, give the shortest useful way to start, such as a command and
 what the visitor should see. Link to the guides they are likely to need next,

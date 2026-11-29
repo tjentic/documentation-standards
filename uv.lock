@@ -10,6 +10,7 @@ resolution-markers = [
 members = [
     "check-docs",
     "documentation-standards",
+    "render-diagrams",
 ]
 
 [[package]]
@@ -111,6 +112,7 @@ dev = [
     { name = "mypy" },
     { name = "pytest" },
     { name = "pytest-socket" },
+    { name = "render-diagrams" },
     { name = "ruff" },
 ]
 
@@ -122,6 +124,7 @@ dev = [
     { name = "mypy", specifier = ">=2.4.1" },
     { name = "pytest", specifier = ">=9.1.1" },
     { name = "pytest-socket", specifier = ">=0.7.0" },
+    { name = "render-diagrams", editable = "packages/render-diagrams" },
     { name = "ruff", specifier = ">=0.17.4" },
 ]
 
@@ -397,6 +400,11 @@ sdist = { url = "https://files.pythonhosted.org/packages/ba/ce/4ef7b049852c95a87
 wheels = [
     { url = "https://files.pythonhosted.org/packages/87/ef/ab507f117b3d19b54e3c9c632a99c28c3b284562ec6e02e274581d530d92/pytest_socket-0.8.1-py3-none-any.whl", hash = "sha256:f9846bed1dcd96eed459e5e14795bbaf96715cf4e827891fe70773817ecb8ed4", size = 8751, upload-time = "2026-08-19T15:16:24.426Z" },
 ]
+
+[[package]]
+name = "render-diagrams"
+version = "0.1.0"
+source = { editable = "packages/render-diagrams" }
 
 [[package]]
 name = "ruff"

@@ -1,0 +1,28 @@
+// The documentation plugin: what runs inside it, and what it talks to.
+digraph plugin {
+  graph [rankdir=LR, compound=true, newrank=true, nodesep=0.7, ranksep=1.1, pad=0.25,
+         bgcolor=transparent, fontname="Helvetica,Arial,sans-serif", fontsize=14]
+  node  [shape=box, style=filled, margin="0.2,0.1",
+         fontname="Helvetica,Arial,sans-serif", fontsize=12]
+  edge  [class=flow, color="#6E7781", fontcolor="#57606A",
+         fontname="Helvetica,Arial,sans-serif", fontsize=11]
+
+  node [class=outside, fillcolor="#F2CC60", color="#9A6700", fontcolor="#1F2328"]
+  host [label="Claude Code or Codex"]
+  docs [label="The project's pages"]
+
+  subgraph cluster_plugin {
+    label="documentation plugin"; labeljust=r; class=boundary
+    style=filled; fillcolor="#DDF4FF"; color="#0B3D91"; fontcolor="#0B3D91"; penwidth=3
+    node [class=inside, fillcolor="#1F6FEB", color="#0B3D91", fontcolor="#FFFFFF"]
+    hook   [label="Session hook"]
+    skills [label="Skills"]
+    {rank=same; hook; skills}
+  }
+
+  host -> hook   [label="  1 starts a session\l"]
+  hook -> skills [label="  2 reads\l"]
+  hook -> host   [label="  3 supplies their\l  full text\l"]
+  host -> skills [label="  4 runs one\l  on request\l"]
+  host -> docs   [label="  5 writes and\l  reviews\l"]
+}

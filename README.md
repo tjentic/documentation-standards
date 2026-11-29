@@ -4,18 +4,16 @@ Write and review the pages people read in a repository: the root README and its
 task guides, design and decision pages, guidance documents, and the diagrams on
 them.
 
-```mermaid
-flowchart TB
-    Host[Claude Code or Codex]:::outside -->|1 starts a session| Hook
-    subgraph Plugin[documentation plugin]
-        Hook[Session hook]:::inside -->|2 reads| Skills[Skills]:::inside
-    end
-    Hook -->|3 supplies their full text| Host
-    Host -->|4 runs one on request| Skills
-    Host -->|5 writes and reviews| Docs[The project's pages]:::outside
-    classDef inside fill:#1F6FEB,stroke:#0B3D91,color:#FFFFFF
-    classDef outside fill:#F2CC60,stroke:#9A6700,color:#1F2328
-```
+![The documentation plugin: Claude Code or Codex starts a session, and the plugin's session hook reads the skills and supplies their full text. The host runs a skill on request and writes and reviews the project's pages.](diagrams/plugin-light.svg#gh-light-mode-only)
+![The documentation plugin: Claude Code or Codex starts a session, and the plugin's session hook reads the skills and supplies their full text. The host runs a skill on request and writes and reviews the project's pages.](diagrams/plugin-dark.svg#gh-dark-mode-only)
+
+| # | What moves |
+| --- | --- |
+| 1 | The host starts a session |
+| 2 | The hook reads the skills |
+| 3 | The hook supplies their full text to the host |
+| 4 | The host runs one skill on request |
+| 5 | The host writes and reviews the project's pages |
 
 Each convention lives in full in the skill that applies it, so invoking the
 skill loads the whole rule. The session hook sends the same skill text at
@@ -32,7 +30,8 @@ startup.
 In a project with the plugin enabled, ask Claude Code or Codex to review the
 root README using `documentation:repository-readme`.
 [Enable the plugin](docs/enable-plugin/README.md) · [Read the skills](skills/) ·
-[Check links in CI](docs/check-links/README.md)
+[Check links in CI](docs/check-links/README.md) ·
+[Render diagrams](docs/render-diagrams/README.md)
 
 ## Update the session hook
 

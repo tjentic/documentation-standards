@@ -1,0 +1,13 @@
+[project]
+name = "render-diagrams"
+version = "0.1.0"
+description = "Render Graphviz diagrams to light and dark SVGs and check the committed SVGs are current"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+render-diagrams = "render_diagrams.commands:main"
+
+[build-system]
+requires = ["uv_build>=0.13.1,<0.14"]
+build-backend = "uv_build"

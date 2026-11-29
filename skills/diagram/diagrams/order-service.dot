@@ -1,0 +1,29 @@
+// Order service: what runs inside it, and what it talks to.
+digraph order_service {
+  graph [rankdir=TB, compound=true, newrank=true, nodesep=0.8, ranksep=0.7, pad=0.25,
+         bgcolor=transparent, fontname="Helvetica,Arial,sans-serif", fontsize=14]
+  node  [shape=box, style=filled, margin="0.2,0.1",
+         fontname="Helvetica,Arial,sans-serif", fontsize=12]
+  edge  [class=flow, color="#6E7781", fontcolor="#57606A",
+         fontname="Helvetica,Arial,sans-serif", fontsize=11]
+
+  node [class=outside, fillcolor="#F2CC60", color="#9A6700", fontcolor="#1F2328"]
+  developer [label="Developer", shape=oval]
+  topic     [label="order-created topic"]
+  billing   [label="Billing service"]
+
+  subgraph cluster_service {
+    label="Order service"; labeljust=r; class=boundary
+    style=filled; fillcolor="#DDF4FF"; color="#0B3D91"; fontcolor="#0B3D91"; penwidth=3
+    node [class=inside, fillcolor="#1F6FEB", color="#0B3D91", fontcolor="#FFFFFF"]
+    api    [label="HTTP API"]
+    worker [label="Worker"]
+    orders [label="Orders database", shape=cylinder]
+  }
+
+  developer -> api  [label="  1 submits an order\l"]
+  api -> worker     [label="  2 queues it\l"]
+  worker -> orders  [label="  3 stores it\l"]
+  worker -> topic   [label="  4 publishes an event\l"]
+  topic -> billing  [label="  5 delivers it\l"]
+}
