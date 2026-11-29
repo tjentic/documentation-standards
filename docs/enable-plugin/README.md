@@ -27,5 +27,5 @@ The session hook requires Python 3 on the host's `python` command.
   `documentation:repository-readme` from the skill picker.
 
 The enabled plugin supplies its [conventions](../../standards/convention/)
-at session start. Its [skills](../../skills/) guide a README, page layout or
-diagram change or review.
+at session start. Its [skills](../../skills/) guide a README, page layout,
+diagram, guidance or documentation review change.

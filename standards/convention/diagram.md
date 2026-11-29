@@ -11,6 +11,10 @@ the kind by the idea: `sequenceDiagram` for messages between parts over time,
 them, and `stateDiagram-v2` for states and their transitions. Draw one idea per
 diagram, so the current design and the proposed one are two diagrams.
 
+A project's README always earns one: its boundary, what runs inside, and what it
+talks to outside, as the [repository README convention](repository-readme.md)
+describes.
+
 Viewers shrink a wide diagram to fit and can truncate long labels. Use
 `flowchart TB` beyond about four nodes. Keep labels to a few of the reader's
 words, and put the detail in a table under the diagram keyed to the edge
@@ -42,3 +46,5 @@ flowchart TB
 | 1 | The worker writes the order and its outbox row in one transaction |
 | 2 | The relay publishes the outbox row as an event |
 | 3 | The topic delivers the event to billing |
+
+Source: TJ Agents core docs:diagram.
