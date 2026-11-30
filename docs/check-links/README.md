@@ -1,7 +1,7 @@
 # Check links in CI
 
 `check-docs` checks a repository's Markdown, as the
-[guidance convention](../../skills/guidance/SKILL.md) asks:
+[guidance convention](../../plugins/documentation/skills/conventions/guidance/SKILL.md) asks:
 
 - Every relative link, image and `@` import resolves to a file in the
   repository, and a link to a heading names one that exists. Code spans and

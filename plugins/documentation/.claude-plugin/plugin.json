@@ -4,5 +4,9 @@
   "description": "Write and review repository READMEs, task guides, design pages, diagrams and guidance documents.",
   "author": {
     "name": "Tommy Seery"
-  }
+  },
+  "skills": [
+    "./skills/conventions/",
+    "./skills/tasks/"
+  ]
 }

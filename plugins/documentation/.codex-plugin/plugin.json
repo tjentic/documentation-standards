@@ -3,6 +3,9 @@
     "name": "Tommy Seery"
   },
   "description": "Write and review repository READMEs, task guides, design pages, diagrams and guidance documents.",
-  "hooks": "./.codex-plugin/hooks.json",
-  "name": "documentation"
+  "name": "documentation",
+  "skills": [
+    "./skills/conventions/",
+    "./skills/tasks/"
+  ]
 }
