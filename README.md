@@ -5,14 +5,26 @@ task guides, design and decision pages, guidance documents, and the diagrams on
 them.
 
 ```mermaid
+---
+config:
+  markdownAutoWrap: false
+  flowchart:
+    wrappingWidth: 400
+---
 flowchart TB
-    Host[Claude Code or Codex]:::outside -->|1 starts a session| Hook
+    Host[Claude Code or Codex]:::outside
     subgraph Plugin[documentation plugin]
-        Hook[Session hook]:::inside -->|2 reads| Skills[Skills]:::inside
+        Hook[Session hook]:::inside
+        Skills[Skills]:::inside
     end
-    Hook -->|3 supplies their full text| Host
-    Host -->|4 runs one on request| Skills
-    Host -->|5 writes and reviews| Docs[The project's pages]:::outside
+    Docs[The project's pages]:::outside
+
+    Host -->|1 starts a session| Hook
+    Hook -->|2 reads| Skills
+    Hook -->|3 supplies their<br>full text| Host
+    Host -->|4 runs one<br>on request| Skills
+    Host -->|5 writes and reviews| Docs
+
     classDef inside fill:#1F6FEB,stroke:#0B3D91,color:#FFFFFF
     classDef outside fill:#F2CC60,stroke:#9A6700,color:#1F2328
 ```

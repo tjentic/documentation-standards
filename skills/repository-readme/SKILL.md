@@ -23,13 +23,26 @@ and an AI builds its model of the project from what it reads first. Mermaid
 source is text, so a person and an AI see the same shape.
 
 ```mermaid
+---
+config:
+  markdownAutoWrap: false
+  flowchart:
+    wrappingWidth: 400
+---
 flowchart TB
-    Dev[Developer]:::outside -->|1 submits an order| API
+    Dev([Developer]):::outside
     subgraph Svc[Order service]
-        API[HTTP API]:::inside -->|2 queues it| W[Worker]:::inside
-        W -->|3 stores it| DB[(Orders database)]:::inside
+        API[HTTP API]:::inside
+        W[Worker]:::inside
+        DB[(Orders database)]:::inside
     end
-    W -->|4 publishes an event| Bus[[order-created topic]]:::outside
+    Bus[[order-created topic]]:::outside
+
+    Dev -->|1 submits an order| API
+    API -->|2 queues it| W
+    W -->|3 stores it| DB
+    W -->|4 publishes<br>an event| Bus
+
     classDef inside fill:#1F6FEB,stroke:#0B3D91,color:#FFFFFF
     classDef outside fill:#F2CC60,stroke:#9A6700,color:#1F2328
 ```
