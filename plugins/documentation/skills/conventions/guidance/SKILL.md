@@ -40,7 +40,7 @@ repo-relative paths: a root-absolute link resolves against the filesystem root,
 not the repository. A dead link in a plan or review note is a warning, because
 those are working docs deleted once spent. Give a concrete example wherever a
 label could mean several things. Review a guidance change once, with the
-[review skill](../review/SKILL.md).
+[review skill](../../tasks/review/SKILL.md).
 
 Sort a rule by the cost of missing it:
 
