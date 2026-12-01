@@ -97,3 +97,88 @@ def test_instruction_names_files_read_only_through_a_reference(
     path: str, expected: bool
 ) -> None:
     assert instruction(PurePosixPath(path)) is expected
+
+
+def facts_page(status: str) -> str:
+    return f"# Export\n\n| Fact | Value |\n| --- | --- |\n| Status | {status} |\n"
+
+
+def test_check_reports_a_design_under_docs(repository: Repository) -> None:
+    root = repository({"docs/export/README.md": facts_page("Proposed 1 Dec 2026")})
+    assert messages(check(root)) == [
+        "error: docs/export/README.md:5: status `Proposed` marks a design; "
+        "designs belong in designs/, not docs/"
+    ]
+
+
+@pytest.mark.parametrize(
+    "status",
+    [
+        "Accepted",
+        "agreed 21 Oct 2026",
+        "**Built**, documented in this folder",
+        "Shipped",
+        "Superseded by the export v2 design",
+    ],
+)
+def test_check_reports_every_design_status(repository: Repository, status: str) -> None:
+    root = repository({"docs/export.md": facts_page(status)})
+    (finding,) = check(root)
+    assert finding.severity is Severity.ERROR
+    assert finding.line == 5
+
+
+def test_check_reports_a_status_row_in_a_header_or_a_later_opening_table(
+    repository: Repository,
+) -> None:
+    root = repository(
+        {
+            "docs/header.md": "# Header\n\n| Status | Proposed |\n| --- | --- |\n",
+            "docs/second.md": (
+                "# Second\n\nIntro.\n\n"
+                "| Status | Meaning |\n| --- | --- |\n| 1 | Read |\n\n"
+                "| Fact | Value |\n| --- | --- |\n| Status | Accepted |\n"
+            ),
+        }
+    )
+    assert [(str(finding.path), finding.line) for finding in check(root)] == [
+        ("docs/header.md", 3),
+        ("docs/second.md", 11),
+    ]
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "# Export\n\nThe export job writes each order once.\n",
+        facts_page("Stable"),
+        facts_page("Experimental, behind the `--export` flag"),
+        facts_page("Not proposed"),
+        "# Codes\n\n| Status | Meaning |\n| --- | --- |\n| 404 | Not found |\n",
+        (
+            "# Export\n\n## Fields\n\n"
+            "| Field | Value |\n| --- | --- |\n| Status | Proposed or accepted |\n"
+        ),
+    ],
+)
+def test_check_accepts_a_page_that_describes_the_project(
+    repository: Repository, text: str
+) -> None:
+    root = repository({"docs/export/README.md": text})
+    assert check(root) == []
+
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        "designs/export.md",
+        "README.md",
+        "packages/export/docs/README.md",
+        "plans/export.md",
+    ],
+)
+def test_check_accepts_a_design_outside_the_top_level_docs(
+    repository: Repository, path: str
+) -> None:
+    root = repository({path: facts_page("Proposed 1 Dec 2026")})
+    assert check(root) == []

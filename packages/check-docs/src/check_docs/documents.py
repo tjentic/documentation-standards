@@ -1,6 +1,7 @@
-"""Read the references and heading anchors in a Markdown document."""
+"""Read the references, heading anchors and opening facts of a Markdown document."""
 
 import re
+from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import PurePosixPath
 from urllib.parse import unquote
@@ -38,9 +39,28 @@ class Reference:
 
 
 @dataclass(frozen=True, slots=True)
+class Fact:
+    """A table row in a page's opening, such as `| Status | Proposed |`."""
+
+    line: int
+    name: str
+    value: str
+
+
+@dataclass(frozen=True, slots=True)
 class Document:
     references: tuple[Reference, ...]
     anchors: frozenset[str]
+    facts: tuple[Fact, ...]
+
+    @property
+    def statuses(self) -> tuple[Fact, ...]:
+        """The Status rows in the page's opening."""
+        return tuple(
+            fact
+            for fact in self.facts
+            if fact.name.removesuffix(":").strip().casefold() == "status"
+        )
 
     @classmethod
     def parse(cls, text: str) -> "Document":
@@ -58,6 +78,7 @@ class Document:
         return cls(
             tuple(reference for reference in references if reference is not None),
             frozenset(anchors),
+            facts(tokens),
         )
 
 
@@ -73,3 +94,35 @@ def targets(tokens: list[Token]) -> list[str]:
             elif child.type == "text":
                 found.extend(IMPORT.findall(child.content))
     return found
+
+
+def facts(tokens: Sequence[Token]) -> tuple[Fact, ...]:
+    """Read the table rows that come before the page's first section heading.
+
+    A header row counts too, so `| Status | Proposed |` above the rule is a fact.
+    """
+    rows: list[list[Token]] = []
+    table = False
+    for token in tokens:
+        if token.type == "heading_open" and token.tag != "h1":
+            break
+        if token.type in {"table_open", "table_close"}:
+            table = token.type == "table_open"
+        elif token.type == "tr_open":
+            rows.append([])
+        elif token.type == "inline" and table:
+            rows[-1].append(token)
+    return tuple(
+        Fact(row[0].map[0] + 1, plain(row[0]), plain(row[1]))
+        for row in rows
+        if len(row) > 1 and row[0].map is not None
+    )
+
+
+def plain(cell: Token) -> str:
+    """Return a cell's text without its emphasis, link or code markup."""
+    children = cell.children or []
+    text = (
+        child.content for child in children if child.type in {"text", "code_inline"}
+    )
+    return "".join(text).strip()

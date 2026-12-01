@@ -1,4 +1,4 @@
-"""Report dead Markdown references and unreachable instruction files."""
+"""Report dead Markdown links, unreachable instruction files and designs in docs/."""
 
 import argparse
 import sys

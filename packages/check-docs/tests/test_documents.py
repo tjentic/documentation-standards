@@ -37,3 +37,51 @@ def test_reference_parse_keeps_a_same_page_anchor() -> None:
     assert reference is not None
     assert (reference.path, reference.anchor) == ("", "notes")
     assert not reference.root_absolute
+
+
+def test_parse_reads_facts_from_every_table_before_the_first_section() -> None:
+    document = Document.parse(
+        "# Export\n\n"
+        "Intro.\n\n"
+        "| Step | What |\n| --- | --- |\n| 1 | Read |\n\n"
+        "| **Status:** | `Proposed` 1 Dec |\n| --- | --- |\n"
+        "| Owner | [Ana](people.md) |\n| Lonely |\n\n"
+        "## Fields\n\n"
+        "| Status | Accepted |\n| --- | --- |\n"
+    )
+    assert [(fact.line, fact.name, fact.value) for fact in document.facts] == [
+        (5, "Step", "What"),
+        (7, "1", "Read"),
+        (9, "Status:", "Proposed 1 Dec"),
+        (11, "Owner", "Ana"),
+        (12, "Lonely", ""),
+    ]
+
+
+@pytest.mark.parametrize(
+    "row", ["| Status | Built |", "| **Status** | Built |", "| status: | Built |"]
+)
+def test_statuses_finds_a_status_row_however_it_is_marked_up(row: str) -> None:
+    (status,) = Document.parse(f"# Page\n\n{row}\n| --- | --- |\n").statuses
+    assert (status.line, status.value) == (3, "Built")
+
+
+def test_statuses_lists_every_status_row_in_the_opening() -> None:
+    document = Document.parse(
+        "# Page\n\n| Status | Meaning |\n| --- | --- |\n\n"
+        "| Fact | Value |\n| --- | --- |\n| Status | Built |\n"
+    )
+    assert [status.value for status in document.statuses] == ["Meaning", "Built"]
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "# Page\n\nNo table.\n",
+        "# Page\n\n| Owner | Ana |\n| --- | --- |\n",
+        "# Page\n\n### In 30 seconds\n\n| Status | Built |\n| --- | --- |\n",
+        "# Page\n\n- | Status | Built |\n",
+    ],
+)
+def test_statuses_is_empty_without_a_status_row_in_the_opening(text: str) -> None:
+    assert Document.parse(text).statuses == ()

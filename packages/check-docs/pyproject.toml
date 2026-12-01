@@ -1,7 +1,7 @@
 [project]
 name = "check-docs"
 version = "0.1.0"
-description = "Check that a repository's Markdown links resolve and its instruction files are reachable"
+description = "Check that a repository's Markdown links resolve, its instruction files are reachable and its docs hold no designs"
 requires-python = ">=3.12"
 dependencies = [
     "markdown-it-py>=4.3.0",

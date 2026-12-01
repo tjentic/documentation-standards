@@ -11,6 +11,12 @@
 - Every instruction file is reachable from a file Claude Code or Codex loads
   (`AGENTS.md`, `CLAUDE.md` or `SKILL.md`) by a chain of links or imports. An
   instruction file is Markdown inside a skill's folder or an `agents/` folder.
+- No page under the top-level `docs/` is a design, as the
+  [topic page convention](../../plugins/documentation/skills/conventions/topic-page/SKILL.md)
+  asks. A page is a design when a table above its first heading below the
+  title has a `Status` row whose value starts with a design status: Proposed,
+  Accepted, Agreed, Built, Shipped or Superseded. The error names the line;
+  move the page to `designs/`.
 
 A problem in `plans/` or `reviews/` is a warning, because those working
 documents are deleted once spent. Every other problem is an error. The command
