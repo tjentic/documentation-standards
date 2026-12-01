@@ -52,10 +52,11 @@ what the visitor should see. Link to the guides they are likely to need next,
 using link text that names the task.
 
 Put detailed installation variants, configuration, worked examples, reference,
-and troubleshooting in the relevant `docs/<topic>/README.md`. When moving a
-how-to, keep the prerequisites, commands, and examples a reader needs to finish
-the task. Link to its new home from the overview and update links affected by
-the move. Use relative links for destinations within the repository.
+and troubleshooting in the relevant `docs/<topic>/README.md`, written by the
+[topic page convention](../topic-page/SKILL.md). When moving a how-to, keep the
+prerequisites, commands, and examples a reader needs to finish the task. Link to
+its new home from the overview and update links affected by the move. Use
+relative links for destinations within the repository.
 
 Check relative link targets mechanically, including any heading anchors. In
 review, read the overview as a first-time visitor. Cover everything but the

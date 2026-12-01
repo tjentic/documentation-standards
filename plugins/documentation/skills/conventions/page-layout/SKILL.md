@@ -8,7 +8,8 @@ description: Apply the page layout convention when writing, restructuring, or re
 Lay out a design, decision, or revision page so a reader can scan it, stop with
 the main point, and come back for detail. A repository README and its task
 guides follow the [repository README convention](../repository-readme/SKILL.md)
-instead.
+instead, and a page under `docs/` that explains how the project works follows
+the [topic page convention](../topic-page/SKILL.md).
 
 Open with a table of the facts a reader checks first, such as status, owner,
 scope, and date. Follow it with an "In 30 seconds" list of three to five

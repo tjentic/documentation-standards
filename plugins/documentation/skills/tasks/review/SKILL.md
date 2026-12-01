@@ -33,8 +33,10 @@ Cover each of these in the one pass:
 - **Page type.** A README follows the
   [repository README convention](../../conventions/repository-readme/SKILL.md),
   including its opening diagram. A design or decision page follows the
-  [page layout convention](../../conventions/page-layout/SKILL.md), and every
-  diagram follows the [diagram convention](../../conventions/diagram/SKILL.md).
+  [page layout convention](../../conventions/page-layout/SKILL.md). A page
+  under `docs/` that explains how the project works follows the
+  [topic page convention](../../conventions/topic-page/SKILL.md). Every diagram
+  follows the [diagram convention](../../conventions/diagram/SKILL.md).
 
 Read the root and changed-path instruction files and the sibling skills that a
 changed skill names. A finding about a convention names the rule it breaks. A
