@@ -1,7 +1,8 @@
-"""Check a repository's Markdown links and the reachability of its instruction files."""
+"""Check a repository's Markdown links, instruction files and design pages."""
 
 import enum
 import os
+import re
 import subprocess
 from collections.abc import Iterable, Iterator, Mapping
 from dataclasses import dataclass
@@ -14,6 +15,14 @@ from check_docs.errors import CheckDocsError
 LOADED = frozenset({"AGENTS.md", "CLAUDE.md", "SKILL.md"})
 # Plans and review notes are deleted once spent, so their dead links only warn.
 WORKING = frozenset({"plans", "reviews"})
+# The statuses dev:design and documentation:page-layout give a design, decision or
+# revision page. A page under docs/ describes the project as it is and has none.
+DESIGN_STATUSES = frozenset(
+    {"proposed", "accepted", "agreed", "built", "shipped", "superseded"}
+)
+# The first word after any "Status" label, as a badge's alt text may carry, unless
+# a hyphen joins it to another word, as in "Built-in". "Proposed-2026-12-01" counts.
+FIRST_WORD = re.compile(r"\W*(?:status\W+)?(\w+)(?!\w|-[^\W\d])", re.IGNORECASE)
 
 
 class RepositoryError(CheckDocsError):
@@ -30,9 +39,11 @@ class Finding:
     path: PurePosixPath
     severity: Severity
     message: str
+    line: int | None = None
 
     def __str__(self) -> str:
-        return f"{self.severity.value}: {self.path}: {self.message}"
+        where = self.path if self.line is None else f"{self.path}:{self.line}"
+        return f"{self.severity.value}: {where}: {self.message}"
 
 
 def markdown_files(root: Path) -> list[PurePosixPath]:
@@ -61,7 +72,7 @@ def instruction(path: PurePosixPath) -> bool:
 
 
 def check(root: Path) -> list[Finding]:
-    """Report dead references and instruction files nothing loaded can reach."""
+    """Report dead references, unreachable instruction files and designs in docs/."""
     root = root.resolve()
     documents = {
         path: Document.parse((root / path).read_text(encoding="utf-8"))
@@ -79,7 +90,26 @@ def check(root: Path) -> list[Finding]:
         for path in documents
         if instruction(path) and path not in reached
     )
+    findings.extend(designs_in_docs(documents))
     return findings
+
+
+def designs_in_docs(documents: Mapping[PurePosixPath, Document]) -> Iterator[Finding]:
+    """Report pages under the top-level docs/ whose Status fact marks a design."""
+    for path, document in documents.items():
+        if path.parts[0] != "docs":
+            continue
+        for status in document.statuses:
+            word = FIRST_WORD.match(status.value)
+            if word is not None and word[1].casefold() in DESIGN_STATUSES:
+                yield Finding(
+                    path,
+                    Severity.ERROR,
+                    f"status `{word[1]}` marks a design; "
+                    "designs belong in designs/, not docs/",
+                    status.line,
+                )
+                break
 
 
 def resolve(
