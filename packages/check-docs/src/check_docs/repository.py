@@ -20,7 +20,8 @@ WORKING = frozenset({"plans", "reviews"})
 DESIGN_STATUSES = frozenset(
     {"proposed", "accepted", "agreed", "built", "shipped", "superseded"}
 )
-WORD = re.compile(r"\w+")
+# The first word, unless a hyphen joins it to more, as in "Built-in".
+FIRST_WORD = re.compile(r"\W*(\w+)(?![\w-])")
 
 
 class RepositoryError(CheckDocsError):
@@ -98,12 +99,12 @@ def designs_in_docs(documents: Mapping[PurePosixPath, Document]) -> Iterator[Fin
         if path.parts[0] != "docs":
             continue
         for status in document.statuses:
-            word = WORD.search(status.value)
-            if word is not None and word.group().casefold() in DESIGN_STATUSES:
+            word = FIRST_WORD.match(status.value)
+            if word is not None and word[1].casefold() in DESIGN_STATUSES:
                 yield Finding(
                     path,
                     Severity.ERROR,
-                    f"status `{word.group()}` marks a design; "
+                    f"status `{word[1]}` marks a design; "
                     "designs belong in designs/, not docs/",
                     status.line,
                 )

@@ -97,20 +97,23 @@ def targets(tokens: list[Token]) -> list[str]:
 
 
 def facts(tokens: Sequence[Token]) -> tuple[Fact, ...]:
-    """Read the table rows that come before the page's first section heading.
+    """Read the table body rows above the first heading after the page's title.
 
-    A header row counts too, so `| Status | Proposed |` above the rule is a fact.
+    A header row names the columns, as `| Fact | Value |` does, so it is no fact.
     """
     rows: list[list[Token]] = []
-    table = False
+    titled = False
+    body = False
     for token in tokens:
-        if token.type == "heading_open" and token.tag != "h1":
-            break
-        if token.type in {"table_open", "table_close"}:
-            table = token.type == "table_open"
-        elif token.type == "tr_open":
+        if token.type == "heading_open":
+            if titled or token.tag != "h1":
+                break
+            titled = True
+        elif token.type in {"tbody_open", "tbody_close"}:
+            body = token.type == "tbody_open"
+        elif token.type == "tr_open" and body:
             rows.append([])
-        elif token.type == "inline" and table:
+        elif token.type == "inline" and body:
             rows[-1].append(token)
     return tuple(
         Fact(row[0].map[0] + 1, plain(row[0]), plain(row[1]))
@@ -120,9 +123,11 @@ def facts(tokens: Sequence[Token]) -> tuple[Fact, ...]:
 
 
 def plain(cell: Token) -> str:
-    """Return a cell's text without its emphasis, link or code markup."""
+    """Return a cell's text, and an image's alt text, without the markup."""
     children = cell.children or []
     text = (
-        child.content for child in children if child.type in {"text", "code_inline"}
+        child.content
+        for child in children
+        if child.type in {"text", "code_inline", "image"}
     )
     return "".join(text).strip()

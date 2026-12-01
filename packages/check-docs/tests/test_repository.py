@@ -119,6 +119,7 @@ def test_check_reports_a_design_under_docs(repository: Repository) -> None:
         "**Built**, documented in this folder",
         "Shipped",
         "Superseded by the export v2 design",
+        "![Proposed](https://img.shields.io/badge/status-proposed-blue)",
     ],
 )
 def test_check_reports_every_design_status(repository: Repository, status: str) -> None:
@@ -128,12 +129,11 @@ def test_check_reports_every_design_status(repository: Repository, status: str) 
     assert finding.line == 5
 
 
-def test_check_reports_a_status_row_in_a_header_or_a_later_opening_table(
+def test_check_reports_a_status_row_in_a_later_opening_table(
     repository: Repository,
 ) -> None:
     root = repository(
         {
-            "docs/header.md": "# Header\n\n| Status | Proposed |\n| --- | --- |\n",
             "docs/second.md": (
                 "# Second\n\nIntro.\n\n"
                 "| Status | Meaning |\n| --- | --- |\n| 1 | Read |\n\n"
@@ -142,7 +142,6 @@ def test_check_reports_a_status_row_in_a_header_or_a_later_opening_table(
         }
     )
     assert [(str(finding.path), finding.line) for finding in check(root)] == [
-        ("docs/header.md", 3),
         ("docs/second.md", 11),
     ]
 
@@ -154,6 +153,12 @@ def test_check_reports_a_status_row_in_a_header_or_a_later_opening_table(
         facts_page("Stable"),
         facts_page("Experimental, behind the `--export` flag"),
         facts_page("Not proposed"),
+        facts_page("Built-in default"),
+        "# Fields\n\n| Status | Accepted values |\n| --- | --- |\n",
+        (
+            "# Order API\n\nIntro.\n\n# Fields\n\n"
+            "| Field | Value |\n| --- | --- |\n| Status | Proposed or accepted |\n"
+        ),
         "# Codes\n\n| Status | Meaning |\n| --- | --- |\n| 404 | Not found |\n",
         (
             "# Export\n\n## Fields\n\n"
