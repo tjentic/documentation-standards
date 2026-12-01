@@ -68,6 +68,31 @@ def test_statuses_finds_a_status_row_however_it_is_marked_up(row: str) -> None:
     assert (status.line, status.value) == (5, "Built")
 
 
+@pytest.mark.parametrize(
+    ("cell", "value"),
+    [
+        ("![yellow](dot.svg) Proposed", "Proposed"),
+        ("![Status: Proposed](badge.svg)", "Status: Proposed"),
+    ],
+)
+def test_statuses_reads_alt_text_only_from_a_cell_without_text(
+    cell: str, value: str
+) -> None:
+    text = f"# Page\n\n| Fact | Value |\n| --- | --- |\n| Status | {cell} |\n"
+    (status,) = Document.parse(text).statuses
+    assert status.value == value
+
+
+@pytest.mark.parametrize(
+    "opening",
+    ["---\ntitle: Page\n---\n\n# Page\n", "> # Note\n\n# Page\n"],
+)
+def test_statuses_skips_front_matter_and_nested_headings(opening: str) -> None:
+    text = f"{opening}\n| Fact | Value |\n| --- | --- |\n| Status | Built |\n"
+    (status,) = Document.parse(text).statuses
+    assert status.value == "Built"
+
+
 def test_statuses_lists_every_status_row_in_the_opening() -> None:
     document = Document.parse(
         "# Page\n\n| Field | Meaning |\n| --- | --- |\n| Status | Its state |\n\n"

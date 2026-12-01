@@ -45,7 +45,8 @@ Read each sentence and check that it is true of the default branch today. Check
 that the page has no status, decision, option, open-question, change-log, or
 delivery section, and that it links a design rather than repeating its options.
 `check-docs`, published by documentation-standards, fails a page under `docs/`
-whose opening table has a design status, such as `| Status | Proposed |`, in CI.
+in CI when its opening facts table has a design status, such as a `Status` row
+of `Proposed` under `| Fact | Value |`.
 
 Source: Tommy, 2026-12-01;
 [PEP 1](https://peps.python.org/pep-0001/) ("Formal documentation of the

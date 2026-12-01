@@ -20,8 +20,9 @@ WORKING = frozenset({"plans", "reviews"})
 DESIGN_STATUSES = frozenset(
     {"proposed", "accepted", "agreed", "built", "shipped", "superseded"}
 )
-# The first word, unless a hyphen joins it to more, as in "Built-in".
-FIRST_WORD = re.compile(r"\W*(\w+)(?![\w-])")
+# The first word after any "Status" label, as a badge's alt text may carry, unless
+# a hyphen joins it to another word, as in "Built-in". "Proposed-2026-12-01" counts.
+FIRST_WORD = re.compile(r"\W*(?:status\W+)?(\w+)(?!\w|-[^\W\d])", re.IGNORECASE)
 
 
 class RepositoryError(CheckDocsError):

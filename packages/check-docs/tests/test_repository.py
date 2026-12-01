@@ -119,7 +119,9 @@ def test_check_reports_a_design_under_docs(repository: Repository) -> None:
         "**Built**, documented in this folder",
         "Shipped",
         "Superseded by the export v2 design",
-        "![Proposed](https://img.shields.io/badge/status-proposed-blue)",
+        "Proposed-2026-12-01",
+        "![Status: Proposed](https://img.shields.io/badge/status-proposed-blue)",
+        "![status-accepted](https://example.org/badge.svg)",
     ],
 )
 def test_check_reports_every_design_status(repository: Repository, status: str) -> None:

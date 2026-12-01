@@ -9,11 +9,17 @@ from urllib.parse import unquote
 from markdown_it import MarkdownIt
 from markdown_it.token import Token
 from mdit_py_plugins.anchors import anchors_plugin
+from mdit_py_plugins.front_matter import front_matter_plugin
 
 # Claude Code's `@path` import, as written in prose rather than in code.
 IMPORT = re.compile(r"(?<![\w@`])@([\w./-]+\.md)\b")
 SCHEME = re.compile(r"[A-Za-z][A-Za-z0-9+.-]*:")
-PARSER = MarkdownIt("commonmark").enable("table").use(anchors_plugin, max_level=6)
+PARSER = (
+    MarkdownIt("commonmark")
+    .enable("table")
+    .use(front_matter_plugin)
+    .use(anchors_plugin, max_level=6)
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -40,7 +46,7 @@ class Reference:
 
 @dataclass(frozen=True, slots=True)
 class Fact:
-    """A table row in a page's opening, such as `| Status | Proposed |`."""
+    """A table body row in a page's opening, such as `| Status | Proposed |`."""
 
     line: int
     name: str
@@ -105,7 +111,7 @@ def facts(tokens: Sequence[Token]) -> tuple[Fact, ...]:
     titled = False
     body = False
     for token in tokens:
-        if token.type == "heading_open":
+        if token.type == "heading_open" and token.level == 0:
             if titled or token.tag != "h1":
                 break
             titled = True
@@ -123,11 +129,10 @@ def facts(tokens: Sequence[Token]) -> tuple[Fact, ...]:
 
 
 def plain(cell: Token) -> str:
-    """Return a cell's text, and an image's alt text, without the markup."""
+    """Return a cell's text without markup, or its images' alt text if it has none."""
     children = cell.children or []
     text = (
-        child.content
-        for child in children
-        if child.type in {"text", "code_inline", "image"}
+        child.content for child in children if child.type in {"text", "code_inline"}
     )
-    return "".join(text).strip()
+    alt = (child.content for child in children if child.type == "image")
+    return "".join(text).strip() or "".join(alt).strip()
