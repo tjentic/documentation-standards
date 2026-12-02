@@ -1,8 +1,8 @@
 # Documentation standards
 
 Write and review the pages people read in a repository: the root README and its
-task guides, the pages that explain how the project works, design and decision
-pages, guidance documents, and the diagrams on them.
+task guides, the pages that explain how the project works, vision, requirements, design and
+decision pages, guidance documents, and the diagrams on them.
 
 ```mermaid
 ---
@@ -33,6 +33,7 @@ skill loads the whole rule. The plugin sends nothing at session start.
 | Skill | What it is |
 | --- | --- |
 | [`documentation:repository-readme`](plugins/documentation/skills/conventions/repository-readme/SKILL.md) | Convention: the repository README |
+| [`documentation:document-kinds`](plugins/documentation/skills/conventions/document-kinds/SKILL.md) | Convention: the kinds of document, each with its purpose, home, lifecycle and owner |
 | [`documentation:topic-page`](plugins/documentation/skills/conventions/topic-page/SKILL.md) | Convention: pages that explain how the project works |
 | [`documentation:page-layout`](plugins/documentation/skills/conventions/page-layout/SKILL.md) | Convention: page layout |
 | [`documentation:diagram`](plugins/documentation/skills/conventions/diagram/SKILL.md) | Convention: diagrams |
