@@ -1,12 +1,13 @@
 ---
 name: page-layout
-description: Apply the page layout convention when writing, restructuring, or reviewing a design, decision, or revision page.
+description: Apply the page layout convention when writing, restructuring, or reviewing a vision, requirements, design, or decision page.
 ---
 
 # Page layout
 
-Lay out a design, decision, or revision page so a reader can scan it, stop with
-the main point, and come back for detail. A repository README and its task
+Lay out a vision, requirements, design, or decision page, as the
+[document kinds index](../document-kinds/SKILL.md) names them, so a reader can
+scan it, stop with the main point, and come back for detail. A repository README and its task
 guides follow the [repository README convention](../repository-readme/SKILL.md)
 instead, and a page under `docs/` that explains how the project works follows
 the [topic page convention](../topic-page/SKILL.md).
@@ -28,7 +29,15 @@ lines. Put option detail, change logs, and question-and-answer pairs in
 `<details>` blocks, each summarised by its question or topic. Draw any flow by
 the [diagram convention](../diagram/SKILL.md).
 
-Say whether each change is proposed, agreed, or shipped, and when. List open
+Scale the layout by the change's level. A brief is one page and needs no
+numbered sections or glossary unless the page needs them, as
+[`design:approach`](https://github.com/tjentic/design-standards/blob/main/plugins/design/skills/conventions/approach/SKILL.md)
+says. The numbered layout below suits a full design.
+
+Give each requirements, design, or decision page one of the five statuses,
+Proposed, Accepted, Built, Superseded or Withdrawn, which `design:approach`
+owns, and say when it took it. The vision is living and carries none: its
+changes are dated decisions. List open
 questions as a task list with an owner each. Keep the glossary as the last
 section, then end with the sources and the date they were read.
 
@@ -37,7 +46,7 @@ section, then end with the sources and the date they were read.
 
 | Fact | Value |
 | --- | --- |
-| Status | Agreed 21 Oct 2026 |
+| Status | Accepted 21 Oct 2026 |
 | Owner | Payments team |
 
 ### In 30 seconds
@@ -62,7 +71,7 @@ section, then end with the sources and the date they were read.
 
 | Option | Recovery | Decision |
 | --- | --- | --- |
-| Durable journal | Replay missed events | Agreed 21 Oct 2026 |
+| Durable journal | Replay missed events | Chosen 21 Oct 2026 |
 | Direct delivery | Caller retries each failure | Rejected 21 Oct 2026 |
 
 </details>

@@ -20,10 +20,14 @@ hand-maintained copy drifts, and a reader cannot tell which one is right.
 
 - Put a doc at the lowest node that fully contains its concern. Keep a topic
   index that maps each topic to its owner, and check it before writing a rule.
+  The [document kinds index](../document-kinds/SKILL.md) maps each kind of
+  document to its owner.
 - Let a generic rule state the shape, and the consuming project hold its roster.
 - Import a doc or summarise it, never both.
-- Never cite violation sites or transient artefacts, such as a plan, phase, or
-  ticket, from a durable doc. Record violations in the issue tracker.
+- Never cite violation sites, and never depend on a transient artefact, such as
+  a plan, phase, or ticket, for a rule's content. A "Source:" line may link one
+  as provenance if the link is pinned to a commit. Record violations in the
+  issue tracker.
 - Check the code before writing a rule down, so the rule describes what is true.
 - Where delivery must copy a rule across a package boundary, generate every copy
   from one source and fail a check when a copy drifts.
@@ -57,8 +61,8 @@ goes in agent memory.
 ## Check
 
 For each rule in the change, name the one document that owns it and check that
-every other mention links to it. Check that nothing durable cites a plan, phase,
-or ticket, and that every instruction file is reachable by link or import from
+every other mention links to it. Check that no durable rule depends on a plan, phase,
+or ticket for its content, and that every instruction file is reachable by link or import from
 something that loads it. `check-docs`, published by documentation-standards,
 checks reachability and dead links in CI.
 

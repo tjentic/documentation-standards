@@ -6,9 +6,16 @@ description: Apply the topic page convention when writing, updating, or reviewin
 # Topic page
 
 Write each page under `docs/` for a reader, a person or an AI, learning how the
-project works today. A design, decision, or revision page follows the
+project works today. A vision, requirements, design, or decision page follows the
 [page layout convention](../page-layout/SKILL.md) instead, and the root README
 the [repository README convention](../repository-readme/SKILL.md).
+
+A page takes one of two shapes, after
+[Diátaxis](https://diataxis.fr/). A task guide, such as `docs/<task>/README.md`,
+walks a reader through one task: prerequisites, commands, expected output and
+troubleshooting. An explanation says how a part works and why, with its
+mechanism and current limits. Keep the shapes on separate pages, and keep
+anything beyond a line of the other shape out of each.
 
 Describe only what the default branch does, in the present tense. A reader takes
 a page under `docs/` as true, so a plan or proposal there reads as fact.
@@ -51,4 +58,4 @@ of `Proposed` under `| Fact | Value |`.
 Source: Tommy, 2026-12-01;
 [PEP 1](https://peps.python.org/pep-0001/) ("Formal documentation of the
 expected behavior should be maintained elsewhere");
-[Diátaxis, explanation](https://diataxis.fr/explanation/).
+[Diátaxis](https://diataxis.fr/) (explanation and how-to guides).

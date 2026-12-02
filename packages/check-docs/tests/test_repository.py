@@ -115,6 +115,7 @@ def test_check_reports_a_design_under_docs(repository: Repository) -> None:
     "status",
     [
         "Accepted",
+        "Withdrawn, the queue was dropped",
         "agreed 21 Oct 2026",
         "**Built**, documented in this folder",
         "Shipped",
