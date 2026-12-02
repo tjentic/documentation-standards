@@ -34,8 +34,10 @@ numbered sections or glossary unless the page needs them, as
 [`design:approach`](https://github.com/tjentic/design-standards/blob/main/plugins/design/skills/conventions/approach/SKILL.md)
 says. The numbered layout below suits a full design.
 
-Give each page one of the five statuses, Proposed, Accepted, Built, Superseded
-or Withdrawn, which `design:approach` owns, and say when it took it. List open
+Give each requirements, design, or decision page one of the five statuses,
+Proposed, Accepted, Built, Superseded or Withdrawn, which `design:approach`
+owns, and say when it took it. The vision is living and carries none: its
+changes are dated decisions. List open
 questions as a task list with an owner each. Keep the glossary as the last
 section, then end with the sources and the date they were read.
 

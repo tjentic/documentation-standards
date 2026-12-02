@@ -11,7 +11,7 @@ Owns the list of document kinds, each one's purpose, home, lifecycle and owning 
 
 ### The kinds
 
-- Write each document as exactly one of these kinds, and follow its owner. Why: a document that mixes kinds, such as a proposal in a how-to guide, reads as fact and goes stale in a way no owner checks. Source: Tommy, 2026-12-02.
+- Write each document as one of these kinds, and follow its owner. A brief holds a requirements half and a design half in one page, and each half follows its own owner. Why: a document that mixes kinds, such as a proposal in a how-to guide, reads as fact and goes stale in a way no owner checks. Source: Tommy, 2026-12-02.
 
 | Kind | Purpose | Repository home | Employer home | Lifecycle | Owner |
 | --- | --- | --- | --- | --- | --- |
