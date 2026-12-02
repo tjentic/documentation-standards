@@ -27,8 +27,9 @@ know why it works this way, say so in a short section and link the design for
 the options considered. A page that carries the proposal's history buries how
 the thing works under how it was decided.
 
-Update the page in the pull request that changes what it describes, and write it
-in the last step of a design's delivery from that design's plan. A page that
+Update the page in the pull request that changes what it describes. For a
+change built from a design, each step's pull request writes what that step
+shipped, starting from the design's plan, as `design:approach` says. A page that
 lags the code misleads the reader it exists for.
 
 ````markdown
