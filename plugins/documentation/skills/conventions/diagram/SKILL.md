@@ -19,7 +19,7 @@ Draw one idea per diagram: a current and a proposed design, or two alternatives,
 
 ## Flowcharts
 
-Start every flowchart with the example's frontmatter, and break a long edge label with `<br>`. Draw the boundary as a `subgraph` holding the nodes that run inside it, and start every edge from a node. Label each edge with what moves and its number in reading order, and key a table under the diagram to those numbers for the detail.
+Start every flowchart with the example's frontmatter, and break a long edge label with `<br>`. Draw the boundary as a `subgraph` holding the nodes that run inside it, and start every edge from a node. Label each edge with what moves and its number in reading order, and key a table under the diagram to those numbers for the detail. Use `flowchart TB` beyond about four nodes.
 
 Colour is the one distinction: blue inside the boundary, yellow outside. Give each `classDef` a `fill`, `stroke` and `color` with 4.5:1 contrast or better, as the example's do. Name classes so they cannot clash with node ids, and leave unstyled nodes to the theme. Leave a two-way arrow's start arrowhead as it draws; `linkStyle` cannot reach it.
 
