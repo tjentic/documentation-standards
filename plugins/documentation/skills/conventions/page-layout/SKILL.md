@@ -5,6 +5,8 @@ description: Apply the page layout convention when writing, restructuring, or re
 
 # Page layout
 
+Owns the layout of vision, requirements, design and decision pages.
+
 Lay out a vision, requirements, design or decision page, as the [document kinds index](../document-kinds/SKILL.md) names them, so a reader can scan it, stop with the main point, and come back for detail. A repository README and its task guides follow the [repository README convention](../repository-readme/SKILL.md), and a page under `docs/` that explains how the project works follows the [topic page convention](../topic-page/SKILL.md).
 
 Open with a table of the facts a reader checks first, such as status, owner, scope and date. Follow it with an "In 30 seconds" list of three to five bullets that carry the point.

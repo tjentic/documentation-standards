@@ -5,6 +5,8 @@ description: Apply the diagram convention when deciding whether a page needs a d
 
 # Diagram
 
+Owns whether a page has a diagram and how it is drawn.
+
 Draw a diagram only for what prose or a table cannot show: which parts take part, where data lives, and what moves between them in order. A linear sequence of steps, stages or environments is a table.
 
 Every diagram is Mermaid in a fenced `mermaid` block that GitHub draws; the block is the only source, so no generated image or ASCII art is committed.

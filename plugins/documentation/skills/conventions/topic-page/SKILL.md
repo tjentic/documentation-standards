@@ -5,6 +5,8 @@ description: Apply the topic page convention when writing, updating, or reviewin
 
 # Topic page
 
+Owns the pages under `docs/` that explain how the project works.
+
 Write each page under `docs/` for a reader, a person or an AI, learning how the project works today. A vision, requirements, design or decision page follows the [page layout convention](../page-layout/SKILL.md), and the root README the [repository README convention](../repository-readme/SKILL.md).
 
 A page takes one of two shapes, after [Diátaxis](https://diataxis.fr/). A task guide, such as `docs/<task>/README.md`, walks a reader through one task: prerequisites, commands, expected output and troubleshooting. An explanation says how a part works and why, with its mechanism and current limits. Keep the shapes on separate pages, with at most a line of the other shape on each.
