@@ -5,6 +5,8 @@ description: Apply the topic page convention when writing, updating, or reviewin
 
 # Topic page
 
+Owns the pages under `docs/` that explain how the project works.
+
 Write each page under `docs/` for a reader, a person or an AI, learning how the
 project works today. A vision, requirements, design, or decision page follows the
 [page layout convention](../page-layout/SKILL.md) instead, and the root README

@@ -5,6 +5,8 @@ description: Apply the page layout convention when writing, restructuring, or re
 
 # Page layout
 
+Owns the layout of vision, requirements, design and decision pages.
+
 Lay out a vision, requirements, design, or decision page, as the
 [document kinds index](../document-kinds/SKILL.md) names them, so a reader can
 scan it, stop with the main point, and come back for detail. A repository README and its task

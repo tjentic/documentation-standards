@@ -5,6 +5,8 @@ description: Apply the guidance convention when writing or reviewing standards, 
 
 # Guidance documents
 
+Owns how standards, contributor guides and agent instruction files state their rules, and which document owns each rule.
+
 Write guidance, such as standards, contributor guides, and agent instruction
 files, so each rule has one owner and a reader can act on a case the author
 never saw.

@@ -5,6 +5,8 @@ description: Apply the repository README convention when writing or reviewing a 
 
 # Repository README
 
+Owns the root README and the task guides it links to.
+
 Write the root `README.md` for a first-time visitor, a person or an AI. Open
 with the title and one sentence on what the project does. Directly under them,
 before any other section, draw the project as a [diagram](../diagram/SKILL.md): its
