@@ -5,17 +5,12 @@ description: Apply the topic page convention when writing, updating, or reviewin
 
 # Topic page
 
-Owns the pages under `docs/` that explain how the project works.
+Owns pages under `docs/` that explain how the project works today.
 
-Write each page under `docs/` for a reader, a person or an AI, learning how the project works today. A vision, requirements, design or decision page follows the [page layout convention](../page-layout/SKILL.md), and the root README the [repository README convention](../repository-readme/SKILL.md).
-
-A page takes one of two shapes, after [Diátaxis](https://diataxis.fr/). A task guide, such as `docs/<task>/README.md`, walks a reader through one task: prerequisites, commands, expected output and troubleshooting. An explanation says how a part works and why, with its mechanism and current limits. Keep the shapes on separate pages, with at most a line of the other shape on each.
-
-Describe what the default branch does, in the present tense.
-
-Leave status, decisions, options, open questions, change logs and delivery tables to the design. State a current limit as a fact, such as "Export skips archived orders". Where a reader needs to know why it works this way, say so in a short section and link the design for the options considered.
-
-Update the page in the pull request that changes what it describes. For a change built from a design, each step's pull request writes what that step shipped, starting from the design's plan, as `design:approach` says.
+- Write for a reader, a person or an AI, in the present tense, describing what the default branch does.
+- Give each page one of two shapes, after [Diátaxis](https://diataxis.fr/). A task guide, such as `docs/<task>/README.md`, walks through one task: prerequisites, commands, expected output and troubleshooting. An explanation says how a part works and why: its mechanism and current limits. Keep each shape on its own page, with at most a line of the other.
+- Leave status, decisions, options, open questions, change logs and delivery tables to the design. State a current limit as a fact, such as "Export skips archived orders". Where a reader needs the why, give it in a short section and link the design for the options considered.
+- Update the page in the pull request that changes what it describes. For a change built from a design, each step's pull request writes what that step shipped, as `design:approach` says.
 
 ````markdown
 # Export
@@ -34,4 +29,4 @@ dead-letter options it rejected.
 
 ## Check
 
-Read each sentence and check that it is true of the default branch today. Check that the page has no status, decision, option, open-question, change-log or delivery section, and that it links a design rather than repeating its options. `check-docs`, published by documentation-standards, fails a page under `docs/` in CI when its opening facts table has a design status, such as a `Status` row of `Proposed` under `| Fact | Value |`.
+Check that each sentence is true of the default branch today and that the page links its design instead of holding its status, decisions, options, open questions, change log or delivery; `check-docs` fails a `docs/` page whose facts table has a design status.
