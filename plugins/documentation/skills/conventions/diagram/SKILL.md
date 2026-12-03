@@ -5,44 +5,23 @@ description: Apply the diagram convention when deciding whether a page needs a d
 
 # Diagram
 
-Draw a diagram only for what prose or a table cannot show: which parts take part, where data lives, and what moves between them in order. A linear sequence of steps, stages or environments is a table.
+Owns when a page gets a diagram and how it is drawn.
 
-Every diagram is Mermaid in a fenced `mermaid` block that GitHub draws; the block is the only source, so no generated image or ASCII art is committed.
+Draw a diagram only for what prose or a table cannot show: which parts take part, where data lives, and what moves between them in order. Put a linear sequence of steps, stages or environments in a table. A project's README always gets one, as the [repository README convention](../repository-readme/SKILL.md) says.
 
-Pick the kind by the idea:
+Write each diagram in a fenced `mermaid` block, its only source. Use one of these kinds, with Mermaid's default layout:
 
-- `flowchart TB` for a boundary, a system, or a process: what is inside a box, what sits outside it, and what moves between the parts.
+- `flowchart TB` for a boundary, system or process: what is inside, what is outside, and what moves between them.
 - `sequenceDiagram` for messages between parts over time.
 - `stateDiagram-v2` for states and their transitions.
 
-Draw one idea per diagram; show the current design and a proposed one, or two alternatives, as separate diagrams.
-
-A project's README always earns one: its boundary, what runs inside, and what it talks to outside, as the [repository README convention](../repository-readme/SKILL.md) describes.
+Draw one idea per diagram: a current and a proposed design, or two alternatives, are separate diagrams.
 
 ## Flowcharts
 
-Start every flowchart with this frontmatter, and break a long edge label yourself with `<br>`:
+Start every flowchart with the example's frontmatter, and break a long edge label with `<br>`. Draw the boundary as a `subgraph` holding the nodes that run inside it, and start every edge from a node. Label each edge with what moves and its number in reading order, and key a table under the diagram to those numbers for the detail.
 
-```yaml
----
-config:
-  markdownAutoWrap: false
-  flowchart:
-    wrappingWidth: 400
----
-```
-
-Draw the boundary as a `subgraph` with the nodes that run inside it, and start every edge from a node. Label each edge with what moves and its number in reading order, and put the detail in a table under the diagram keyed to the edge numbers. Use `flowchart TB` beyond about four nodes.
-
-Colour is the diagram's one distinction: blue inside the boundary, yellow outside. Set it through `classDef` with `fill`, `stroke` and `color` together, pairing a dark fill with light text or a light fill with dark text at 4.5:1 or better, so the diagram reads in light and dark themes. Name classes so they cannot clash with node ids, and leave unstyled nodes to the theme. The blue and yellow below pass, at 4.6:1 and 10.2:1.
-
-A two-way arrow's start arrowhead ignores `linkStyle`; accept it.
-
-## Renderer limits
-
-Use plain `flowchart TB`; GitHub (Mermaid 12.3.0) ignores the ELK layout and draws `block-beta` and `architecture-beta` badly.
-
-## Example
+Colour is the one distinction: blue inside the boundary, yellow outside. Give each `classDef` a `fill`, `stroke` and `color` with 4.5:1 contrast or better, as the example's do. Name classes so they cannot clash with node ids, and leave unstyled nodes to the theme. Leave a two-way arrow's start arrowhead as it draws; `linkStyle` cannot reach it.
 
 ```mermaid
 ---
@@ -81,4 +60,4 @@ flowchart TB
 
 ## Check
 
-For a project README, the mechanism is the project's boundary, what runs inside it, and what it talks to outside. Name the mechanism the diagram must show and check that a table or prose cannot show it. Open the page on GitHub, in light and dark themes, and check that every label is whole, no line crosses a box it does not touch, and every label is legible at page width.
+Name what the diagram shows that a table cannot, then open it on GitHub in light and dark themes and check that every label is whole and legible at page width and no line crosses a box it does not touch.
