@@ -11,7 +11,7 @@ Draw a diagram only for what prose or a table cannot show: which parts take part
 
 Write each diagram in a fenced `mermaid` block, its only source. Use one of these kinds, with Mermaid's default layout:
 
-- `flowchart TB` for a boundary, system or process: what is inside, what is outside, and what moves between them.
+- `flowchart TB` for a boundary, system or process: what is inside, what is outside, and what moves between them. A flowchart of up to about four nodes may use `flowchart LR`.
 - `sequenceDiagram` for messages between parts over time.
 - `stateDiagram-v2` for states and their transitions.
 
