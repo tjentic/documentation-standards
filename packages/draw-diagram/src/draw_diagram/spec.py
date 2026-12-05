@@ -47,6 +47,17 @@ class Diagram(Protocol):
 _CONVERTER = Converter(forbid_extra_keys=True)
 
 
+def _text(value: object, _: type) -> str:
+    """Accept only a TOML string where the spec expects text or an id."""
+    if not isinstance(value, str):
+        message = f"expected a string, got {type(value).__name__}"
+        raise ValueError(message)
+    return value
+
+
+_CONVERTER.register_structure_hook(str, _text)
+
+
 class SpecError(DrawDiagramError):
     """The spec is not a diagram this package can draw."""
 

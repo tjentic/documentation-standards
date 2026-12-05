@@ -29,7 +29,7 @@ flowchart TB
 | --- | --- |
 | 1 | The developer submits an order over HTTP |
 | 2 | The API writes the order |
-| 3 | The API asks billing \\| to charge |
+| 3 | The API asks billing \\| to charge orders/&lt;id&gt; &amp; more |
 """
 
 
@@ -45,7 +45,9 @@ def _boundary(moves: tuple[Move, ...]) -> Boundary:
 MOVES = (
     Move("dev", "api", "submits an order", "The developer submits an order over HTTP"),
     Move("api", "db", "stores it", "The API writes the order"),
-    Move("api", "bill", "bills it", "The API asks billing | to charge"),
+    Move(
+        "api", "bill", "bills it", "The API asks billing | to charge orders/<id> & more"
+    ),
 )
 
 
@@ -75,3 +77,12 @@ def test_boundary_refuses_an_id_the_diagram_uses() -> None:
 
 def test_part_kind_draws_each_kind_in_its_own_shape() -> None:
     assert len({kind.shape for kind in PartKind}) == len(PartKind)
+
+
+def test_boundary_names_the_first_bad_id_in_spec_order() -> None:
+    with pytest.raises(ValueError, match="`end` is a Mermaid keyword"):
+        Boundary(
+            name="Service",
+            inside={"end": Part("A"), "call": Part("B")},
+            moves=(Move("end", "call", "x", "y"),),
+        )

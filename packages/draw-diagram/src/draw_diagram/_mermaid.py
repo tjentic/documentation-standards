@@ -18,6 +18,9 @@ config:
 _ID = re.compile(r"[A-Za-z][A-Za-z0-9_]*")
 _KEYWORDS = frozenset(
     {
+        "accdescr",
+        "acctitle",
+        "call",
         "class",
         "classdef",
         "click",
@@ -26,6 +29,8 @@ _KEYWORDS = frozenset(
         "end",
         "flowchart",
         "graph",
+        "href",
+        "interpolate",
         "linkstyle",
         "style",
         "subgraph",
@@ -34,11 +39,21 @@ _KEYWORDS = frozenset(
 _ESCAPES = str.maketrans(
     {
         "#": "#35;",
+        "&": "#38;",
         '"': "#quot;",
         "<": "#lt;",
         ">": "#gt;",
         "`": "#96;",
         "|": "#124;",
+    }
+)
+
+_CELL_ESCAPES = str.maketrans(
+    {
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        "|": "\\|",
     }
 )
 
@@ -83,6 +98,12 @@ def label(text: str, width: int) -> str:
         each for each in range(1, width + 1) if len(_wrap(words, each)) <= count
     )
     return "<br>".join(line.translate(_ESCAPES) for line in _wrap(words, narrowest))
+
+
+def cell(text: str) -> str:
+    """Escape text for a Markdown table cell that GitHub shows as written."""
+    words = " ".join(text.split())
+    return words.translate(_CELL_ESCAPES)
 
 
 def node(node_id: str, shape: Shape, text: str) -> str:

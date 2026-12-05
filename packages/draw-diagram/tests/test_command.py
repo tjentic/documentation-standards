@@ -3,7 +3,7 @@ import re
 from pathlib import Path
 
 import pytest
-from draw_diagram.cli import main
+from draw_diagram.command import main
 
 GUIDE = Path(__file__).parents[3] / "docs" / "draw-diagram" / "README.md"
 EXAMPLE = re.compile(

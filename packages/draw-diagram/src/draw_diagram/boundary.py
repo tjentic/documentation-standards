@@ -3,12 +3,13 @@
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import Literal, Self
+from typing import Self
 
 from draw_diagram._mermaid import (
     INDENT,
     NODE_WIDTH,
     Shape,
+    cell,
     check_id,
     check_text,
     edge,
@@ -23,7 +24,12 @@ _CLASSES = [
     "classDef outside fill:#F2CC60,stroke:#9A6700,color:#1F2328",
 ]
 
-type Side = Literal["inside", "outside"]
+
+class Side(Enum):
+    """Which side of the boundary a part is on, named as its Mermaid class."""
+
+    INSIDE = "inside"
+    OUTSIDE = "outside"
 
 
 class PartKind(Enum):
@@ -90,7 +96,7 @@ class Boundary:
             message = "a boundary needs at least one move"
             raise ValueError(message)
         parts = self.inside.keys() | self.outside.keys()
-        for name in parts:
+        for name in (*self.inside, *self.outside):
             check_id(name)
         both = sorted(self.inside.keys() & self.outside.keys())
         if both:
@@ -117,12 +123,12 @@ class Boundary:
         lines = ["flowchart TB"]
         for name in order:
             if name in self.outside:
-                lines.append(INDENT + self._part(name, "outside"))
+                lines.append(INDENT + self._part(name, Side.OUTSIDE))
             elif name == inside[0]:
                 lines.append(
                     f'{INDENT}subgraph boundary["{label(self.name, NODE_WIDTH)}"]'
                 )
-                lines += [INDENT * 2 + self._part(each, "inside") for each in inside]
+                lines += [INDENT * 2 + self._part(each, Side.INSIDE) for each in inside]
                 lines.append(f"{INDENT}end")
         lines.append("")
         lines += [
@@ -133,7 +139,7 @@ class Boundary:
         lines += [INDENT + line for line in _CLASSES]
         table = ["| # | What moves |", "| --- | --- |"]
         table += [
-            f"| {number} | {' '.join(move.detail.split()).replace('|', r'\|')} |"
+            f"| {number} | {cell(move.detail)} |"
             for number, move in enumerate(self.moves, start=1)
         ]
         return fence(lines) + "\n" + "\n".join(table) + "\n"
@@ -146,5 +152,9 @@ class Boundary:
         return order
 
     def _part(self, name: str, side: Side) -> str:
-        part = (self.inside if side == "inside" else self.outside)[name]
-        return f"{node(name, part.kind.shape, part.name)}:::{side}"
+        match side:
+            case Side.INSIDE:
+                part = self.inside[name]
+            case Side.OUTSIDE:
+                part = self.outside[name]
+        return f"{node(name, part.kind.shape, part.name)}:::{side.value}"

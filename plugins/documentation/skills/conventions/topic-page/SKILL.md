@@ -9,8 +9,8 @@ Owns pages under `docs/` that explain how the project works today.
 
 - Write for a reader, a person or an AI, in the present tense, describing what the default branch does.
 - Give each page one of two shapes, after [Diátaxis](https://diataxis.fr/). A task guide, such as `docs/<task>/README.md`, walks through one task: prerequisites, commands, expected output and troubleshooting. An explanation says how a part works and why: its mechanism and current limits. Keep each shape on its own page, with at most a line of the other.
-- Open an explanation with its design's main diagram, drawn again with `draw-diagram` to what shipped, then follow the step-by-step order the [page layout convention](../page-layout/SKILL.md) gives a design. Keep it to tables and bullets, with no paragraph over three lines.
-- Leave status, decisions, options, open questions, change logs and delivery tables to the design. State a current limit as a fact, such as "Export skips archived orders". Where a reader needs the why, give it in a short section and link the design for the options considered.
+- Where an explanation's design has a main diagram, open with it, drawn again to what shipped, then follow the step-by-step order the [page layout convention](../page-layout/SKILL.md) gives a design. Keep every page to tables and bullets, with no paragraph over three lines.
+- Leave status, decisions, options, open questions, change logs and delivery tables to the design. State a current limit as a fact, such as "Export skips archived orders". Where a reader needs the why, give it in a few bullets and link the design for the options considered.
 - Update the page in the pull request that changes what it describes. For a change built from a design, each step's pull request writes what that step shipped, as `design:approach` says.
 
 ````markdown
@@ -26,11 +26,11 @@ Export skips archived orders.
 
 ## Why it retries in place
 
-Retrying in place keeps one file per run. The
-[export retries design](../../designs/export-retries.md) records the queue and
-dead-letter options it rejected.
+- A retry keeps one file per run.
+- The [export retries design](../../designs/export-retries.md) records the queue
+  and dead-letter options it rejected.
 ````
 
 ## Check
 
-Check that each sentence is true of the default branch today, that an explanation opens with its design's diagram as shipped and no paragraph runs past three lines, and that the page links its design instead of holding its status, decisions, options, open questions, change log or delivery; `check-docs` fails a `docs/` page whose facts table has a design status.
+Check that each sentence is true of the default branch today, that an explanation whose design has a main diagram opens with it as shipped, and that no paragraph runs past three lines, and that the page links its design instead of holding its status, decisions, options, open questions, change log or delivery; `check-docs` fails a `docs/` page whose facts table has a design status.

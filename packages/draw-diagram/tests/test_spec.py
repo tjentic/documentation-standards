@@ -60,6 +60,8 @@ def test_read_spec_reads_a_boundary() -> None:
         ),
         (BOUNDARY.replace('"person"', '"robot"'), "'robot' is not a valid PartKind"),
         (FLOW.replace('no = "fix"', 'no = "fixed"'), "no question, step or outcome"),
+        (FLOW.replace('text = "Merge"', "text = false"), "expected a string, got bool"),
+        (FLOW.replace('then = "ok"', "then = ['ok']"), "expected a string, got list"),
     ],
 )
 def test_read_spec_says_what_is_wrong(text: str, match: str) -> None:

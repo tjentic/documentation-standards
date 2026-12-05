@@ -102,6 +102,7 @@ def _one_outcome(text: str, name: str = "done") -> DecisionFlow:
         ("Set the status again. No reviewer", "Set the status<br>again. No reviewer"),
         ("two\n   lines", "two lines"),
         ('say "#1" <b> `x` | y', "say #quot;#35;1#quot; #lt;b#gt; #96;x#96; #124; y"),
+        ("Replace &lt; here", "Replace #38;lt; here"),
     ],
 )
 def test_render_wraps_evenly_and_escapes_mermaid_syntax(text: str, drawn: str) -> None:
@@ -110,7 +111,13 @@ def test_render_wraps_evenly_and_escapes_mermaid_syntax(text: str, drawn: str) -
 
 @pytest.mark.parametrize(
     ("name", "match"),
-    [("end", "Mermaid keyword"), ("Graph", "Mermaid keyword"), ("1st", "not an id")],
+    [
+        ("end", "Mermaid keyword"),
+        ("Graph", "Mermaid keyword"),
+        ("call", "Mermaid keyword"),
+        ("href", "Mermaid keyword"),
+        ("1st", "not an id"),
+    ],
 )
 def test_decision_flow_refuses_an_id_mermaid_cannot_take(name: str, match: str) -> None:
     with pytest.raises(ValueError, match=match):

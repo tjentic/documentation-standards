@@ -1,14 +1,21 @@
 """A decision flow: questions and their answers, steps and outcomes, in plain boxes."""
 
 from collections import deque
-from collections.abc import Iterable, Mapping
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 
 from draw_diagram._mermaid import INDENT, Shape, check_id, check_text, edge, fence, node
 
 _START = "start"
 
-type _Exit = tuple[str | None, str]
+
+@dataclass(frozen=True, slots=True)
+class _Arrow:
+    """An arrow from one node to another, labelled with an answer or not."""
+
+    source: str
+    answer: str | None
+    target: str
 
 
 @dataclass(frozen=True, slots=True)
@@ -80,14 +87,15 @@ class DecisionFlow:
         if repeated:
             message = f"{', '.join(repeated)} names two nodes: give each its own id"
             raise ValueError(message)
-        exits = self._exits()
-        unknown = sorted(
-            {target for _, _, target in self._arrows(exits) if target not in exits}
-        )
+        arrows = self._arrows()
+        targets: set[str] = set()
+        for each in arrows.values():
+            targets |= {arrow.target for arrow in each}
+        unknown = sorted(targets - arrows.keys())
         if unknown:
             message = f"no question, step or outcome is named {', '.join(unknown)}"
             raise ValueError(message)
-        unreachable = [name for name in exits if name not in self._reading_order()]
+        unreachable = [name for name in arrows if name not in self._reading_order()]
         if unreachable:
             message = f"nothing leads to {', '.join(unreachable)}"
             raise ValueError(message)
@@ -95,34 +103,30 @@ class DecisionFlow:
     def render(self) -> str:
         """Return the fenced Mermaid block, its nodes and arrows in reading order."""
         order = self._reading_order()
+        arrows = self._arrows()
         lines = ["flowchart TB"]
         lines += [INDENT + node(name, *self._look(name)) for name in order]
         lines.append("")
-        lines += [
-            INDENT + edge(name, target, answer)
-            for name, answer, target in self._arrows(order)
-        ]
+        for name in order:
+            lines += [
+                INDENT + edge(arrow.source, arrow.target, arrow.answer)
+                for arrow in arrows[name]
+            ]
         return fence(lines)
 
-    def _exits(self) -> dict[str, tuple[_Exit, ...]]:
-        """Map each node to its arrows: each one's answer, if any, and its target."""
-        return {
-            _START: ((None, self.start.then),),
-            **{
-                name: tuple(each.answers.items())
-                for name, each in self.questions.items()
-            },
-            **{name: ((None, each.then),) for name, each in self.steps.items()},
-            **dict.fromkeys(self.outcomes, ()),
+    def _arrows(self) -> dict[str, tuple[_Arrow, ...]]:
+        """Map each node to the arrows leaving it, in the order they are drawn."""
+        arrows: dict[str, tuple[_Arrow, ...]] = {
+            _START: (_Arrow(_START, None, self.start.then),)
         }
-
-    def _arrows(self, names: Iterable[str]) -> list[tuple[str, str | None, str]]:
-        """List the arrows leaving `names`, in order: source, answer and target."""
-        exits = self._exits()
-        arrows: list[tuple[str, str | None, str]] = []
-        for name in names:
-            arrows += [(name, answer, target) for answer, target in exits[name]]
-        return arrows
+        for name, question in self.questions.items():
+            arrows[name] = tuple(
+                _Arrow(name, answer, target)
+                for answer, target in question.answers.items()
+            )
+        for name, step in self.steps.items():
+            arrows[name] = (_Arrow(name, None, step.then),)
+        return arrows | dict.fromkeys(self.outcomes, ())
 
     def _look(self, name: str) -> tuple[Shape, str]:
         """Return the shape and text of the node `name`."""
@@ -136,12 +140,12 @@ class DecisionFlow:
 
     def _reading_order(self) -> list[str]:
         """List the nodes the start reaches, breadth first, answers in order."""
-        exits = self._exits()
+        arrows = self._arrows()
         order = [_START]
         queue = deque(order)
         while queue:
-            for _, target in exits[queue.popleft()]:
-                if target in exits and target not in order:
-                    order.append(target)
-                    queue.append(target)
+            for arrow in arrows[queue.popleft()]:
+                if arrow.target in arrows and arrow.target not in order:
+                    order.append(arrow.target)
+                    queue.append(arrow.target)
         return order

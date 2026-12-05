@@ -9,7 +9,7 @@ Owns when a page gets a diagram and how it is drawn.
 
 Draw a diagram only for what prose or a table cannot show: which parts take part, where data lives, what moves between them in order, and which answers lead where. Put a linear sequence of steps, stages or environments in a table. A project's README always gets one, as the [repository README convention](../repository-readme/SKILL.md) says.
 
-Write each diagram in a fenced `mermaid` block, its only source, and choose its kind by what it shows:
+Write each diagram in a fenced `mermaid` block and choose its kind by what it shows. A flowchart's source is its spec; any other diagram's is its block.
 
 | Kind | Shows | Drawn by |
 | --- | --- | --- |
@@ -18,7 +18,7 @@ Write each diagram in a fenced `mermaid` block, its only source, and choose its 
 | `sequenceDiagram` | Messages between parts over time | Hand, with Mermaid's default layout |
 | `stateDiagram-v2` | States and their transitions | Hand, with Mermaid's default layout |
 
-Draw one idea per diagram: a current and a proposed design, or two alternatives, are separate diagrams.
+Draw a process whose steps run in parallel as a `sequenceDiagram` with `par` blocks. Draw one idea per diagram: a current and a proposed design, or two alternatives, are separate diagrams.
 
 ## Drawing a flowchart
 
