@@ -101,28 +101,18 @@ def test_boundary_draws_a_part_moving_to_itself_once() -> None:
     assert drawn.count('api["API"]') == 1
 
 
-def test_boundary_key_table_leaves_links_as_written() -> None:
+def test_boundary_key_table_shows_links_as_unlinked_text() -> None:
     drawn = Boundary(
         name="Service",
         inside={"api": Part("API"), "hook": Part("Hook")},
-        moves=(Move("api", "hook", "posts", "Posts to https://x.org/a_b#c|d *now*"),),
+        moves=(
+            Move(
+                "api", "hook", "posts", "Posts `HTTPS://x.org/a_b#c|d` to www.y.io/<id>"
+            ),
+        ),
     ).render()
-    assert "| 1 | Posts to https://x.org/a_b#c\\|d \\*now\\* |" in drawn
-
-
-def test_boundary_key_table_ends_a_link_before_a_backtick() -> None:
-    drawn = Boundary(
-        name="Service",
-        inside={"api": Part("API"), "hook": Part("Hook")},
-        moves=(Move("api", "hook", "posts", "Calls `https://x.org/a_b`"),),
-    ).render()
-    assert "| 1 | Calls &grave;https://x.org/a_b&grave; |" in drawn
-
-
-def test_boundary_key_table_escapes_text_github_does_not_link() -> None:
-    drawn = Boundary(
-        name="Service",
-        inside={"api": Part("API"), "disk": Part("Disk")},
-        moves=(Move("api", "disk", "copies", "Copies /srv/www.__init__.py"),),
-    ).render()
-    assert "| 1 | Copies /srv/www.\\_\\_init\\_\\_.py |" in drawn
+    expected = (
+        "| 1 | Posts &grave;HTTPS&#58;//x.org/a\\_b\\#c\\|d&grave; "
+        "to www&#46;y.io/\\<id\\> |"
+    )
+    assert expected in drawn

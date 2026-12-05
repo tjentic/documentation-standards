@@ -16,7 +16,7 @@ config:
     wrappingWidth: 400
 ---"""
 _ID = re.compile(r"[A-Za-z][A-Za-z0-9_]*")
-_URL = re.compile(r"((?:https?://|(?<![^\s*_~(])www\.)[^\s<`]*)")
+_AUTOLINK = re.compile(r"(?<=www)\.|:(?=//)", re.IGNORECASE)
 _KEYWORD = re.compile(
     r"d(?=irection)|s(?=tyle)|c(?=lassdef)|(?<=fa):(?=fa-)|(?<=fa[bklrs]):(?=fa-)",
     re.IGNORECASE,
@@ -113,15 +113,9 @@ def label(text: str, width: int) -> str:
 
 
 def cell(text: str) -> str:
-    """Escape text for a Markdown table cell that GitHub shows as written."""
-    words = " ".join(text.split())
-    escaped = []
-    for index, part in enumerate(_URL.split(words)):
-        is_url = index % 2 == 1
-        escaped.append(
-            part.replace("|", "\\|") if is_url else part.translate(_CELL_ESCAPES)
-        )
-    return "".join(escaped)
+    """Escape text for a Markdown table cell that GitHub shows as written, unlinked."""
+    escaped = " ".join(text.split()).translate(_CELL_ESCAPES)
+    return _AUTOLINK.sub(lambda match: f"&#{ord(match[0])};", escaped)
 
 
 def node(node_id: str, shape: Shape, text: str) -> str:
