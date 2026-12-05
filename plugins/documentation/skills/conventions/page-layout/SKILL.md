@@ -9,7 +9,9 @@ Owns the layout of a vision, requirements, design or decision page, as the [docu
 
 - Open with a table of the facts a reader checks first, such as status, owner, scope and date, then an "In 30 seconds" list of three to five bullets that carry the point.
 - Give each subject a numbered `##` section, separate sections with a `---` rule, and number subsections `### 2.1`. Link every cross-reference where it appears, with the destination's subject as the link text.
-- Put items of the same shape, such as options, problems, decisions, risks, steps or owners, in a table whose headers name the comparison. Use bullets for short independent points, and break any paragraph or bullet longer than three lines. Put option detail, change logs and question-and-answer pairs in `<details>` blocks, each summarised by its question or topic. Draw any flow by the [diagram convention](../diagram/SKILL.md).
+- Write a design's high-level sections step by step, shallow before deep: its main diagram first, then a worked example as numbered steps with nested bullets, then the detail. Define each term where it first appears, and keep code names out of the sections above the detail.
+- Show one example each of what the reader will see: the output, the saved data or the command.
+- Put items of the same shape, such as options, problems, decisions, risks or owners, in a table whose headers name the comparison. Use bullets for short independent points, and break any paragraph or bullet longer than three lines. Put option detail, change logs and question-and-answer pairs in `<details>` blocks, each summarised by its question or topic. Draw any flow by the [diagram convention](../diagram/SKILL.md).
 - Lay out a full design as below. A brief is one page, with numbered sections or a glossary only where it needs them, as [`design:approach`](https://github.com/tjentic/design-standards/blob/main/plugins/design/skills/conventions/approach/SKILL.md) says.
 - Give each requirements, design or decision page one of the five statuses `design:approach` owns, with the date it took it. The vision carries none: its changes are dated decisions.
 - List open questions as a task list with an owner each. Put the glossary last, then the sources and the date they were read.
@@ -25,11 +27,22 @@ Owns the layout of a vision, requirements, design or decision page, as the [docu
 ### In 30 seconds
 
 - Orders are keyed by one id across services.
-- Journal retention is open; see [open questions](#3-open-questions).
+- Journal retention is open; see [open questions](#4-open-questions).
 
 ---
 
-## 1. Why it changed
+## 1. How an order moves
+
+(The boundary diagram, drawn by `draw-diagram`.)
+
+1. **The developer submits an order.**
+   - The API answers `202 Accepted` with `{"order": "ord_81"}`.
+2. **The worker stores it once.**
+   - A retry with `ord_81` changes nothing.
+
+---
+
+## 2. Why it changed
 
 | Problem | Effect | Fixed by |
 | --- | --- | --- |
@@ -37,7 +50,7 @@ Owns the layout of a vision, requirements, design or decision page, as the [docu
 
 ---
 
-## 2. Options
+## 3. Options
 
 <details>
 <summary>Why retain an event journal?</summary>
@@ -51,7 +64,7 @@ Owns the layout of a vision, requirements, design or decision page, as the [docu
 
 ---
 
-## 3. Open questions
+## 4. Open questions
 
 - [ ] Retention period for the event journal (owner: Ana)
 
@@ -60,4 +73,4 @@ Sources: [Order event contract](./order-event-contract.md), read 23 Oct 2026.
 
 ## Check
 
-Check that the opening table and "In 30 seconds" list alone carry the point, that no paragraph or bullet runs past three lines, and that each section link lands on its heading in the rendered page.
+Check that the opening table and "In 30 seconds" list alone carry the point, that the main diagram and a worked example come before the detail, that every term is defined where it first appears, that the page shows what the reader will see, that no paragraph or bullet runs past three lines, and that each section link lands on its heading in the rendered page.

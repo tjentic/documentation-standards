@@ -1,0 +1,5 @@
+kind = "decision-flow"
+start = { text = "A pull request is pushed", then = "checks" }
+questions.checks = { text = "Do the checks pass?", answers = { yes = "merge", no = "fix" } }
+steps.fix = { text = "The author fixes it and pushes again", then = "checks" }
+outcomes.merge = { text = "Merge it" }

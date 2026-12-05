@@ -25,3 +25,5 @@ jobs:
       - run: uv build --all-packages
       - name: Check this repository's links and instruction files with the installed command
         run: uv tool run --isolated --from ./packages/check-docs check-docs --root .
+      - name: Draw the diagram convention's example decision flow with the installed command
+        run: uv tool run --isolated --from ./packages/draw-diagram draw-diagram packages/draw-diagram/tests/flow.toml
