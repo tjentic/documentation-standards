@@ -9,7 +9,7 @@ Owns the layout of a vision, requirements, design or decision page, as the [docu
 
 - Open with a table of the facts a reader checks first, such as status, owner, scope and date, then an "In 30 seconds" list of three to five bullets that carry the point.
 - Give each subject a numbered `##` section, separate sections with a `---` rule, and number subsections `### 2.1`. Link every cross-reference where it appears, with the destination's subject as the link text.
-- Write a design's high-level sections step by step, shallow before deep: its main diagram first, then a worked example as numbered steps with nested bullets, then the detail. Define each term where it first appears, and keep code names out of the sections above the detail.
+- Write a design's high-level sections step by step, shallow before deep: the main diagram first where the design has what the [diagram convention](../diagram/SKILL.md) says only a diagram shows, and none otherwise, then a worked example as numbered steps with nested bullets, then the detail. Define each term where it first appears, and keep code names out of the sections above the detail.
 - Show one example each of what the reader will see: the output, the saved data or the command.
 - Put items of the same shape, such as options, problems, decisions, risks or owners, in a table whose headers name the comparison. Use bullets for short independent points, and break any paragraph or bullet longer than three lines. Put option detail, change logs and question-and-answer pairs in `<details>` blocks, each summarised by its question or topic. Draw any flow by the [diagram convention](../diagram/SKILL.md).
 - Lay out a full design as below. A brief is one page, with numbered sections or a glossary only where it needs them, as [`design:approach`](https://github.com/tjentic/design-standards/blob/main/plugins/design/skills/conventions/approach/SKILL.md) says.
@@ -33,7 +33,7 @@ Owns the layout of a vision, requirements, design or decision page, as the [docu
 
 ## 1. How an order moves
 
-(The boundary diagram, drawn by `draw-diagram`.)
+(Where the diagram convention calls for one, the boundary diagram, drawn by `draw-diagram`.)
 
 1. **The developer submits an order.**
    - The API answers `202 Accepted` with `{"order": "ord_81"}`.
@@ -73,4 +73,4 @@ Sources: [Order event contract](./order-event-contract.md), read 23 Oct 2026.
 
 ## Check
 
-Check that the opening table and "In 30 seconds" list alone carry the point, that the main diagram and a worked example come before the detail, that every term is defined where it first appears, that the page shows what the reader will see, that no paragraph or bullet runs past three lines, and that each section link lands on its heading in the rendered page.
+Check that the opening table and "In 30 seconds" list alone carry the point, that a design's high-level sections lead with the main diagram where it has what the diagram convention says only a diagram shows, and then with a worked example, before the detail, that every term is defined where it first appears, that the page shows what the reader will see, that no paragraph or bullet runs past three lines, and that each section link lands on its heading in the rendered page.
