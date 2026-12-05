@@ -7,7 +7,11 @@ description: Apply the diagram convention when deciding whether a page needs a d
 
 Owns when a page gets a diagram and how it is drawn.
 
-Draw a diagram only for what prose or a table cannot show: which parts take part, where data lives, and what moves between them in order. Put a linear sequence of steps, stages or environments in a table. A project's README always gets one, as the [repository README convention](../repository-readme/SKILL.md) says.
+A page gets a diagram wherever it shows which parts take part, where data lives, or what moves between parts in order. This includes a requirements page's problem, a design's plan, a topic page and a README.
+
+Put a linear sequence inside one part, such as steps, stages or environments, in a table instead.
+
+A project's README always gets one, as the [repository README convention](../repository-readme/SKILL.md) says.
 
 Write each diagram in a fenced `mermaid` block, its only source. Use one of these kinds, with Mermaid's default layout:
 
@@ -60,4 +64,4 @@ flowchart TB
 
 ## Check
 
-Name what the diagram shows that a table cannot, then open it on GitHub in light and dark themes and check that every label is whole and legible at page width and no line crosses a box it does not touch.
+Check that every page showing parts interacting, data placement or a sequence across parts has a diagram. Name what each diagram shows that a table cannot, then open it on GitHub in light and dark themes and check that every label is whole and legible at page width and no line crosses a box it does not touch.
