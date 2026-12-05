@@ -9,14 +9,18 @@ Owns pages under `docs/` that explain how the project works today.
 
 - Write for a reader, a person or an AI, in the present tense, describing what the default branch does.
 - Give each page one of two shapes, after [Diátaxis](https://diataxis.fr/). A task guide, such as `docs/<task>/README.md`, walks through one task: prerequisites, commands, expected output and troubleshooting. An explanation says how a part works and why: its mechanism and current limits. Keep each shape on its own page, with at most a line of the other.
+- Open an explanation with its design's main diagram, drawn again with `draw-diagram` to what shipped, then follow the step-by-step order the [page layout convention](../page-layout/SKILL.md) gives a design. Keep it to tables and bullets, with no paragraph over three lines.
 - Leave status, decisions, options, open questions, change logs and delivery tables to the design. State a current limit as a fact, such as "Export skips archived orders". Where a reader needs the why, give it in a short section and link the design for the options considered.
 - Update the page in the pull request that changes what it describes. For a change built from a design, each step's pull request writes what that step shipped, as `design:approach` says.
 
 ````markdown
 # Export
 
-The export job writes each order to a CSV file once. A failed export retries
-from the last order written, so a retry never writes an order twice.
+(The decision flow from the design, drawn again by `draw-diagram`.)
+
+1. **The job writes each order to `orders.csv` once.**
+2. **A failed run retries from the last order written.**
+   - A retry never writes an order twice.
 
 Export skips archived orders.
 
@@ -29,4 +33,4 @@ dead-letter options it rejected.
 
 ## Check
 
-Check that each sentence is true of the default branch today and that the page links its design instead of holding its status, decisions, options, open questions, change log or delivery; `check-docs` fails a `docs/` page whose facts table has a design status.
+Check that each sentence is true of the default branch today, that an explanation opens with its design's diagram as shipped and no paragraph runs past three lines, and that the page links its design instead of holding its status, decisions, options, open questions, change log or delivery; `check-docs` fails a `docs/` page whose facts table has a design status.

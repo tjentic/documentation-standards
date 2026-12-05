@@ -44,11 +44,12 @@ In a project with the plugin enabled, ask Claude Code or Codex to review the
 root README using `documentation:repository-readme`.
 [Enable the plugin](docs/enable-plugin/README.md) ·
 [Read the skills](plugins/documentation/skills/) ·
-[Check links in CI](docs/check-links/README.md)
+[Check links in CI](docs/check-links/README.md) ·
+[Draw a diagram](docs/draw-diagram/README.md)
 
 ## Where things live
 
 The plugin is `plugins/documentation/`, with its conventions in
 `skills/conventions/` and its task in `skills/tasks/`. Both manifests list the
 two folders. The link checker is the package in `packages/check-docs/`, run in
-CI.
+CI, and the diagram builder is the package in `packages/draw-diagram/`.
