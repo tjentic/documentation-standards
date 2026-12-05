@@ -16,7 +16,7 @@ Cover each of these:
 - **Accuracy.** Paths, headings, names, commands, flags and behaviour match the repository.
 - **Contradiction.** Changed rules agree with sibling and local guidance.
 - **One home.** A durable rule lives with its narrow owner, and hubs only point to it, as the [guidance convention](../../conventions/guidance/SKILL.md) requires.
-- **Concision.** Each addition to an instruction file or skill is a rule or a short example, without narration, and an addition to a skill is also without rationale or sources.
+- **Concision.** Each addition to an instruction file or skill is a rule or a short example, without narration, and an addition to a skill is also without rationale or sources. Each addition to a requirements, design or decision page replaces or cuts text instead of adding to it, and the page stays within the length its design convention sets. Fix a finding on such a page within that length.
 - **Dangling references.** Durable guidance stands without a plan, ticket or scratch file.
 - **Followability.** Each instruction has one owner, one action, and one condition that shows it is done.
 - **Page type.** A README follows the [repository README convention](../../conventions/repository-readme/SKILL.md), a vision, requirements, design or decision page the [page layout convention](../../conventions/page-layout/SKILL.md), a `docs/` page the [topic page convention](../../conventions/topic-page/SKILL.md), and every diagram the [diagram convention](../../conventions/diagram/SKILL.md).
