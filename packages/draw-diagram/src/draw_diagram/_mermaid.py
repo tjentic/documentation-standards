@@ -16,8 +16,7 @@ config:
     wrappingWidth: 400
 ---"""
 _ID = re.compile(r"[A-Za-z][A-Za-z0-9_]*")
-_KEYWORD = re.compile(r"d(?=irection)|s(?=tyle)|c(?=lassdef)|:(?=//)", re.IGNORECASE)
-_LIST_MARKER = re.compile(r"^(?:\d+[.)]|[-*+])(?=\s|$)")
+_KEYWORD = re.compile(r"d(?=irection)|s(?=tyle)|c(?=lassdef)", re.IGNORECASE)
 _KEYWORDS = frozenset(
     {
         "accdescr",
@@ -52,13 +51,6 @@ _ESCAPES = str.maketrans(
         ">": "#gt;",
         "`": "#96;",
         "|": "#124;",
-        "*": "#42;",
-        "_": "#95;",
-        "~": "#126;",
-        "[": "#91;",
-        "]": "#93;",
-        "(": "#40;",
-        ")": "#41;",
     }
 )
 
@@ -85,8 +77,8 @@ def check_id(value: str) -> None:
     if not _ID.fullmatch(value):
         message = f"`{value}` is not an id: use a letter, then letters, digits or _"
         raise ValueError(message)
-    if value.lower().startswith(tuple(_KEYWORDS)):
-        message = f"`{value}` starts with a Mermaid keyword: choose another id"
+    if value.lower() in _KEYWORDS:
+        message = f"`{value}` is a Mermaid keyword: choose another id"
         raise ValueError(message)
 
 
@@ -97,15 +89,6 @@ def check_text(value: str, where: str) -> None:
         raise ValueError(message)
 
 
-def _unlisted(line: str) -> str:
-    """Encode a leading list marker, so Mermaid shows the line as text."""
-    marker = _LIST_MARKER.match(line)
-    if marker is None:
-        return line
-    end = marker.end()
-    return f"{line[: end - 1]}#{ord(line[end - 1])};{line[end:]}"
-
-
 def label(text: str, width: int) -> str:
     """Escape text for a quoted label, in the fewest lines of `width`, evenly filled."""
     words = " ".join(text.split())
@@ -114,9 +97,7 @@ def label(text: str, width: int) -> str:
         each for each in range(1, width + 1) if len(_wrap(words, each)) <= count
     )
     lines = (
-        _unlisted(
-            _KEYWORD.sub(lambda match: f"#{ord(match[0])};", line.translate(_ESCAPES))
-        )
+        _KEYWORD.sub(lambda match: f"#{ord(match[0])};", line.translate(_ESCAPES))
         for line in _wrap(words, narrowest)
     )
     return "<br>".join(lines)

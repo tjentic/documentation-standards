@@ -83,9 +83,19 @@ def test_part_kind_draws_each_kind_in_its_own_shape() -> None:
 
 
 def test_boundary_names_the_first_bad_id_in_spec_order() -> None:
-    with pytest.raises(ValueError, match="`end` starts with a Mermaid keyword"):
+    with pytest.raises(ValueError, match="`end` is a Mermaid keyword"):
         Boundary(
             name="Service",
             inside={"end": Part("A"), "call": Part("B")},
             moves=(Move("end", "call", "x", "y"),),
         )
+
+
+def test_boundary_draws_a_part_moving_to_itself_once() -> None:
+    drawn = Boundary(
+        name="Service",
+        inside={"api": Part("API")},
+        moves=(Move("api", "api", "retries", "The API retries its own call"),),
+    ).render()
+    assert drawn.count("subgraph boundary") == 1
+    assert drawn.count('api["API"]') == 1

@@ -106,13 +106,6 @@ def _one_outcome(text: str, name: str = "done") -> DecisionFlow:
         ("Open C:\\new", "Open C:#92;new"),
         ("Costs $5", "Costs #36;5"),
         ("Set direction LR", "Set #100;irection LR"),
-        ("1. Merge it", "1#46; Merge it"),
-        ("- note", "#45; note"),
-        ("1) Merge it", "1#41; Merge it"),
-        (
-            "Run __init__ [docs](https://x)",
-            "Run #95;#95;init#95;#95; #91;docs#93;#40;https#58;//x#41;",
-        ),
         ("Pay 5 - 2", "Pay 5 - 2"),
         ("Pick a style: classDef", "Pick a #115;tyle: #99;lassDef"),
         ("%%{x}%%", "#37;#37;#123;x#125;#37;#37;"),
@@ -127,7 +120,6 @@ def test_render_wraps_evenly_and_escapes_mermaid_syntax(text: str, drawn: str) -
     [
         ("end", "Mermaid keyword"),
         ("Graph", "Mermaid keyword"),
-        ("classify", "starts with a Mermaid keyword"),
         ("call", "Mermaid keyword"),
         ("href", "Mermaid keyword"),
         ("1st", "not an id"),

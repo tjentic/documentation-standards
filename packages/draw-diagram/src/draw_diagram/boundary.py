@@ -148,7 +148,9 @@ class Boundary:
         """List the parts in the order the moves first reach them."""
         order: list[str] = []
         for move in self.moves:
-            order += [end for end in (move.source, move.target) if end not in order]
+            for end in (move.source, move.target):
+                if end not in order:
+                    order.append(end)
         return order
 
     def _part(self, name: str, side: Side) -> str:
