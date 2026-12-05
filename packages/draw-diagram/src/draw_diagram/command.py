@@ -30,8 +30,8 @@ def main() -> int:
 
 def _read(spec: str) -> str:
     if spec == "-":
-        return sys.stdin.buffer.read().decode()
-    return Path(spec).read_text(encoding="utf-8")
+        return sys.stdin.buffer.read().decode("utf-8-sig")
+    return Path(spec).read_text(encoding="utf-8-sig")
 
 
 if __name__ == "__main__":

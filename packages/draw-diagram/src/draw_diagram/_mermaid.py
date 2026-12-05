@@ -39,6 +39,7 @@ _KEYWORDS = frozenset(
 _ESCAPES = str.maketrans(
     {
         "#": "#35;",
+        "\\": "#92;",
         "&": "#38;",
         '"': "#quot;",
         "<": "#lt;",
@@ -48,14 +49,7 @@ _ESCAPES = str.maketrans(
     }
 )
 
-_CELL_ESCAPES = str.maketrans(
-    {
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        "|": "\\|",
-    }
-)
+_CELL_ESCAPES = str.maketrans({each: f"\\{each}" for each in "\\`*_[]<>&|~!#"})
 
 
 class Shape(Enum):

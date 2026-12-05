@@ -1,10 +1,10 @@
 # Draw a diagram
 
-`draw-diagram` turns a short TOML spec into the Markdown for a page: a Mermaid
-block, and for a boundary diagram the table keyed to its numbered arrows. The
-same spec always gives the same text, so nobody hand-draws a diagram. The
-[diagram convention](../../plugins/documentation/skills/conventions/diagram/SKILL.md)
-says which kind a page needs.
+- `draw-diagram` turns a short TOML spec into the Markdown for a page.
+- It prints a Mermaid block, and for a boundary diagram the table keyed to its
+  numbered arrows. The same spec always gives the same text.
+- The [diagram convention](../../plugins/documentation/skills/conventions/diagram/SKILL.md)
+  says which kind a page needs.
 
 | Kind | Shows | Drawn as |
 | --- | --- | --- |
@@ -20,8 +20,9 @@ it in with `-`, and paste what it prints into the page:
 uvx --from "git+https://github.com/tjentic/documentation-standards#subdirectory=packages/draw-diagram" draw-diagram spec.toml
 ```
 
-It exits 0 when it drew the diagram, and 1 with the reason when it couldn't,
-such as an answer leading to a node that doesn't exist.
+- It exits 0 when it drew the diagram.
+- It exits 1 with the reason when it couldn't, such as an answer leading to a
+  node that doesn't exist, or a path that never reaches an outcome.
 
 ## A decision flow
 
@@ -29,8 +30,8 @@ such as an answer leading to a node that doesn't exist.
 - `[questions.<id>]` has `text` and `answers`, each answer naming the node it
   leads to, drawn in the order written.
 - `[steps.<id>]` has `text` and `then`. `[outcomes.<id>]` has only `text`.
-- An id is a letter, then letters, digits or `_`. Every node must be reachable
-  from the start. A path may loop back.
+- An id is a letter, then letters, digits or `_`. The start must reach every
+  node, and every node must reach an outcome. A path may loop back.
 
 ```toml
 kind = "decision-flow"

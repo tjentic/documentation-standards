@@ -3,7 +3,7 @@
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import Self
+from typing import Self, assert_never
 
 from draw_diagram._mermaid import (
     INDENT,
@@ -157,4 +157,6 @@ class Boundary:
                 part = self.inside[name]
             case Side.OUTSIDE:
                 part = self.outside[name]
+            case _:
+                assert_never(side)
         return f"{node(name, part.kind.shape, part.name)}:::{side.value}"

@@ -70,3 +70,14 @@ def test_main_draws_each_example_in_the_guide_as_shown(
     for example in examples:
         assert _run(["-"], monkeypatch, stdin=example["spec"]) == 0
         assert capsysbinary.readouterr().out.decode() == example["drawn"]
+
+
+def test_main_reads_a_spec_saved_with_a_byte_order_mark(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsysbinary: pytest.CaptureFixture[bytes],
+) -> None:
+    spec = tmp_path / "flow.toml"
+    spec.write_text(FLOW, encoding="utf-8-sig")
+    assert _run([str(spec)], monkeypatch) == 0
+    assert b"start --> done" in capsysbinary.readouterr().out

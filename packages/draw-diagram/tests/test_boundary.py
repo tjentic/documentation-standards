@@ -19,7 +19,7 @@ flowchart TB
 
     dev -->|"1 submits an order"| api
     api -->|"2 stores it"| db
-    api -->|"3 bills | it"| bill
+    api -->|"3 bills it"| bill
 
     classDef inside fill:#1F6FEB,stroke:#0B3D91,color:#FFFFFF
     classDef outside fill:#F2CC60,stroke:#9A6700,color:#1F2328
@@ -29,7 +29,7 @@ flowchart TB
 | --- | --- |
 | 1 | The developer submits an order over HTTP |
 | 2 | The API writes the order |
-| 3 | The API asks billing \\| to charge orders/&lt;id&gt; &amp; more |
+| 3 | The API asks billing \\| to charge orders/\\<id\\> \\& \\*every\\* \\`run\\` |
 """
 
 
@@ -46,14 +46,17 @@ MOVES = (
     Move("dev", "api", "submits an order", "The developer submits an order over HTTP"),
     Move("api", "db", "stores it", "The API writes the order"),
     Move(
-        "api", "bill", "bills it", "The API asks billing | to charge orders/<id> & more"
+        "api",
+        "bill",
+        "bills it",
+        "The API asks billing | to charge orders/<id> & *every* `run`",
     ),
 )
 
 
 def test_render_places_parts_in_the_order_the_moves_reach_them() -> None:
     rendered = _boundary(MOVES).render()
-    assert rendered == EXPECTED.replace("3 bills | it", "3 bills it")
+    assert rendered == EXPECTED
 
 
 def test_boundary_refuses_a_move_to_an_unknown_part() -> None:

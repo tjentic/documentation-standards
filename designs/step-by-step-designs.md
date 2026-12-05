@@ -9,7 +9,7 @@
 ### In 30 seconds
 
 - **A yes/no path is a decision flow:** plain boxes, answers on the arrows. The boundary style stays for parts and what moves between them.
-- **`draw-diagram` draws both kinds** from a short spec, so the same spec always gives the same diagram.
+- **A builder draws both kinds** from a short spec, so the same spec always gives the same diagram.
 - **Designs and docs read step by step:** main diagram, worked example, then detail.
 
 ---
@@ -28,6 +28,10 @@
 
 **Not in scope:** sequence and state diagrams, which stay hand-drawn; how much reason a design gives, which is design-standards#26.
 
+**Constraints:** running the builder needs uv and access to GitHub.
+
+- [ ] Pin the builder to a commit, or run it from `main` (owner: Tommy)
+
 ---
 
 ## 2. Which diagram
@@ -44,9 +48,9 @@ flowchart TB
     order{"Is the point the order<br>of messages over time?"}
     sequence("sequenceDiagram")
     boundary{"Does it show what is inside<br>a system, what is outside<br>and what moves between them?"}
-    draw_boundary("Boundary diagram,<br>from draw-diagram")
+    draw_boundary("Boundary diagram,<br>from the builder")
     decisions{"Do answers to questions<br>lead to different outcomes?"}
-    draw_flow("Decision flow,<br>from draw-diagram")
+    draw_flow("Decision flow,<br>from the builder")
     states{"Does something move<br>between states?"}
     state("stateDiagram-v2")
     table("A table or a list, no diagram")
@@ -89,10 +93,10 @@ answers = { yes = "state", no = "table" }
 text = "sequenceDiagram"
 
 [outcomes.draw_boundary]
-text = "Boundary diagram, from draw-diagram"
+text = "Boundary diagram, from the builder"
 
 [outcomes.draw_flow]
-text = "Decision flow, from draw-diagram"
+text = "Decision flow, from the builder"
 
 [outcomes.state]
 text = "stateDiagram-v2"
@@ -148,6 +152,10 @@ text = "A table or a list, no diagram"
 - **Types:** frozen slotted dataclasses, invariants in `__post_init__`; `Shape`, `PartKind`, `Side` and `Kind` enums carry their data.
 - **Dispatch:** `Kind` carries the diagram type a spec reads into.
 - **Errors:** `DrawDiagramError`, then `SpecError`, from TOML and cattrs errors; `main` prints it and exits 1.
+- **Public API:** the `draw-diagram` command; the modules are importable but unsupported.
+- **Dependency direction:** `command` → `spec` → `decision_flow`, `boundary` → `_mermaid`; no cycle.
+- **Behaviour owner:** each diagram type checks and renders itself; `Diagram` is the protocol `spec` returns.
+- **Absence:** none; every failure raises.
 - **Entry point:** `draw-diagram`, which reads only its argument or standard input.
 - **Dependencies:** `cattrs` 26.2.1, which fills plain dataclasses. `mermaid-py` 0.9.0 orders `classDef`s by set and can't write the frontmatter; `python-mermaid` ships mypy at runtime; `mermaid-builder` is unmaintained; `pydantic` needs config on the domain classes.
 - **Toolchain:** mypy and pytest paths, the lockfile and a CI step for the installed command.

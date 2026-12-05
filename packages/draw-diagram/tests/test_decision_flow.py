@@ -103,6 +103,7 @@ def _one_outcome(text: str, name: str = "done") -> DecisionFlow:
         ("two\n   lines", "two lines"),
         ('say "#1" <b> `x` | y', "say #quot;#35;1#quot; #lt;b#gt; #96;x#96; #124; y"),
         ("Replace &lt; here", "Replace #38;lt; here"),
+        ("Open C:\\new", "Open C:#92;new"),
     ],
 )
 def test_render_wraps_evenly_and_escapes_mermaid_syntax(text: str, drawn: str) -> None:
@@ -122,3 +123,11 @@ def test_render_wraps_evenly_and_escapes_mermaid_syntax(text: str, drawn: str) -
 def test_decision_flow_refuses_an_id_mermaid_cannot_take(name: str, match: str) -> None:
     with pytest.raises(ValueError, match=match):
         _one_outcome("Done", name)
+
+
+def test_decision_flow_refuses_a_loop_no_path_leaves() -> None:
+    with pytest.raises(ValueError, match="no path from start, spin reaches an outcome"):
+        DecisionFlow(
+            start=Start("Run", then="spin"),
+            steps={"spin": Step("Spin", then="spin")},
+        )
