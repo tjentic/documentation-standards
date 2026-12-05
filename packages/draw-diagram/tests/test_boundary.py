@@ -29,7 +29,7 @@ flowchart TB
 | --- | --- |
 | 1 | The developer submits an order over HTTP |
 | 2 | The API writes the order |
-| 3 | The API asks billing \\| to charge \\<id\\> \\& \\*every\\* \\`run\\` \\$x\\$ |
+| 3 | The API asks billing \\| to charge \\<id\\> \\& \\*every\\* &grave;run&grave; |
 """
 
 
@@ -49,7 +49,7 @@ MOVES = (
         "api",
         "bill",
         "bills it",
-        "The API asks billing | to charge <id> & *every* `run` $x$",
+        "The API asks billing | to charge <id> & *every* `run`",
     ),
 )
 
@@ -108,3 +108,12 @@ def test_boundary_key_table_leaves_links_as_written() -> None:
         moves=(Move("api", "hook", "posts", "Posts to https://x.org/a_b#c|d *now*"),),
     ).render()
     assert "| 1 | Posts to https://x.org/a_b#c\\|d \\*now\\* |" in drawn
+
+
+def test_boundary_key_table_ends_a_link_before_a_backtick() -> None:
+    drawn = Boundary(
+        name="Service",
+        inside={"api": Part("API"), "hook": Part("Hook")},
+        moves=(Move("api", "hook", "posts", "Calls `www.x.org/a_b`"),),
+    ).render()
+    assert "| 1 | Calls &grave;www.x.org/a_b&grave; |" in drawn

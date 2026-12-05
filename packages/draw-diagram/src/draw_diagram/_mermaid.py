@@ -16,7 +16,7 @@ config:
     wrappingWidth: 400
 ---"""
 _ID = re.compile(r"[A-Za-z][A-Za-z0-9_]*")
-_URL = re.compile(r"((?:https?://|www\.)[^\s<]*)")
+_URL = re.compile(r"((?:https?://|www\.)[^\s<`]*)")
 _KEYWORD = re.compile(r"d(?=irection)|s(?=tyle)|c(?=lassdef)", re.IGNORECASE)
 _KEYWORDS = frozenset(
     {
@@ -55,7 +55,9 @@ _ESCAPES = str.maketrans(
     }
 )
 
-_CELL_ESCAPES = str.maketrans({each: f"\\{each}" for each in "\\`*_[]<>&|~!#$"})
+_CELL_ESCAPES = str.maketrans(
+    {each: f"\\{each}" for each in "\\*_[]<>&|~!#$"} | {"`": "&grave;"}
+)
 
 
 class Shape(Enum):
@@ -78,6 +80,7 @@ def check_id(value: str) -> None:
     if not _ID.fullmatch(value):
         message = f"`{value}` is not an id: use a letter, then letters, digits or _"
         raise ValueError(message)
+    # Mermaid 11.17.1 draws ids that only start with a keyword, such as classify.
     if value.lower() in _KEYWORDS:
         message = f"`{value}` is a Mermaid keyword: choose another id"
         raise ValueError(message)
@@ -97,6 +100,8 @@ def label(text: str, width: int) -> str:
     narrowest = next(
         each for each in range(1, width + 1) if len(_wrap(words, each)) <= count
     )
+    # Mermaid 11.17.1 shows Markdown, list markers and links in a label as typed;
+    # only keywords and the characters in _ESCAPES change a label.
     lines = (
         _KEYWORD.sub(lambda match: f"#{ord(match[0])};", line.translate(_ESCAPES))
         for line in _wrap(words, narrowest)
