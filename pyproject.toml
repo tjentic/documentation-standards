@@ -14,6 +14,7 @@ members = ["packages/*"]
 [dependency-groups]
 dev = [
     "check-docs",
+    "draw-diagram",
     "mypy>=2.4.1",
     "pytest>=9.1.1",
     "pytest-socket>=0.7.0",
@@ -22,6 +23,7 @@ dev = [
 
 [tool.uv.sources]
 check-docs = { workspace = true }
+draw-diagram = { workspace = true }
 
 [tool.ruff.lint]
 preview = true
@@ -44,10 +46,15 @@ raises-require-match-for = ["*"]
 strict = true
 warn_unreachable = true
 enable_error_code = ["ignore-without-code", "exhaustive-match"]
-files = ["packages/check-docs/src", "packages/check-docs/tests"]
+files = [
+    "packages/check-docs/src",
+    "packages/check-docs/tests",
+    "packages/draw-diagram/src",
+    "packages/draw-diagram/tests",
+]
 
 [tool.pytest]
 strict = true
-testpaths = ["packages/check-docs/tests"]
+testpaths = ["packages/check-docs/tests", "packages/draw-diagram/tests"]
 addopts = ["--import-mode=importlib", "--disable-socket", "-ra"]
 filterwarnings = ["error"]
