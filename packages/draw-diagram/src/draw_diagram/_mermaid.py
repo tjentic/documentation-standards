@@ -16,7 +16,7 @@ config:
     wrappingWidth: 400
 ---"""
 _ID = re.compile(r"[A-Za-z][A-Za-z0-9_]*")
-_DIRECTION = re.compile(r"d(?=irection)", re.IGNORECASE)
+_KEYWORD = re.compile(r"d(?=irection)|s(?=tyle)|c(?=lassdef)", re.IGNORECASE)
 _KEYWORDS = frozenset(
     {
         "accdescr",
@@ -41,6 +41,9 @@ _ESCAPES = str.maketrans(
     {
         "#": "#35;",
         "$": "#36;",
+        "%": "#37;",
+        "{": "#123;",
+        "}": "#125;",
         "\\": "#92;",
         "&": "#38;",
         '"': "#quot;",
@@ -94,7 +97,7 @@ def label(text: str, width: int) -> str:
         each for each in range(1, width + 1) if len(_wrap(words, each)) <= count
     )
     lines = (
-        _DIRECTION.sub(lambda match: f"#{ord(match[0])};", line.translate(_ESCAPES))
+        _KEYWORD.sub(lambda match: f"#{ord(match[0])};", line.translate(_ESCAPES))
         for line in _wrap(words, narrowest)
     )
     return "<br>".join(lines)

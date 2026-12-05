@@ -106,6 +106,8 @@ def _one_outcome(text: str, name: str = "done") -> DecisionFlow:
         ("Open C:\\new", "Open C:#92;new"),
         ("Costs $5", "Costs #36;5"),
         ("Set direction LR", "Set #100;irection LR"),
+        ("Pick a style: classDef", "Pick a #115;tyle: #99;lassDef"),
+        ("%%{x}%%", "#37;#37;#123;x#125;#37;#37;"),
     ],
 )
 def test_render_wraps_evenly_and_escapes_mermaid_syntax(text: str, drawn: str) -> None:
