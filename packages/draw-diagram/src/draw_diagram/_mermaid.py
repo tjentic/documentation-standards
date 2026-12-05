@@ -16,6 +16,7 @@ config:
     wrappingWidth: 400
 ---"""
 _ID = re.compile(r"[A-Za-z][A-Za-z0-9_]*")
+_URL = re.compile(r"((?:https?://|www\.)[^\s<]*)")
 _KEYWORD = re.compile(r"d(?=irection)|s(?=tyle)|c(?=lassdef)", re.IGNORECASE)
 _KEYWORDS = frozenset(
     {
@@ -106,7 +107,13 @@ def label(text: str, width: int) -> str:
 def cell(text: str) -> str:
     """Escape text for a Markdown table cell that GitHub shows as written."""
     words = " ".join(text.split())
-    return words.translate(_CELL_ESCAPES)
+    escaped = []
+    for index, part in enumerate(_URL.split(words)):
+        is_url = index % 2 == 1
+        escaped.append(
+            part.replace("|", "\\|") if is_url else part.translate(_CELL_ESCAPES)
+        )
+    return "".join(escaped)
 
 
 def node(node_id: str, shape: Shape, text: str) -> str:

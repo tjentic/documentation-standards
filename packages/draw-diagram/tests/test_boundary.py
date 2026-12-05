@@ -99,3 +99,12 @@ def test_boundary_draws_a_part_moving_to_itself_once() -> None:
     ).render()
     assert drawn.count("subgraph boundary") == 1
     assert drawn.count('api["API"]') == 1
+
+
+def test_boundary_key_table_leaves_links_as_written() -> None:
+    drawn = Boundary(
+        name="Service",
+        inside={"api": Part("API"), "hook": Part("Hook")},
+        moves=(Move("api", "hook", "posts", "Posts to https://x.org/a_b#c|d *now*"),),
+    ).render()
+    assert "| 1 | Posts to https://x.org/a_b#c\\|d \\*now\\* |" in drawn
