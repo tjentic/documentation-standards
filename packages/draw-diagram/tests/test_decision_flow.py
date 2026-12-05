@@ -106,6 +106,7 @@ def _one_outcome(text: str, name: str = "done") -> DecisionFlow:
         ("Open C:\\new", "Open C:#92;new"),
         ("Costs $5", "Costs #36;5"),
         ("Set direction LR", "Set #100;irection LR"),
+        ("Add the fa:fa-lock class", "Add the fa#58;fa-lock class"),
         ("Pay 5 - 2", "Pay 5 - 2"),
         ("Pick a style: classDef", "Pick a #115;tyle: #99;lassDef"),
         ("%%{x}%%", "#37;#37;#123;x#125;#37;#37;"),

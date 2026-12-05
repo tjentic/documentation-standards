@@ -2,7 +2,7 @@
 
 | Fact | Value |
 | --- | --- |
-| Status | Proposed, 5 Dec 2026 |
+| Status | Built, 5 Dec 2026: accepted by Tommy the same day; the builder is documented in [Draw a diagram](../docs/draw-diagram/README.md) |
 | Level | Brief: it changes conventions every session loads (B2, B4); `git revert` undoes it |
 | Item | [#31](https://github.com/tjentic/documentation-standards/issues/31); the `design:approach` half is [design-standards#26](https://github.com/tjentic/design-standards/issues/26) |
 

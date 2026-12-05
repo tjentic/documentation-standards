@@ -114,6 +114,15 @@ def test_boundary_key_table_ends_a_link_before_a_backtick() -> None:
     drawn = Boundary(
         name="Service",
         inside={"api": Part("API"), "hook": Part("Hook")},
-        moves=(Move("api", "hook", "posts", "Calls `www.x.org/a_b`"),),
+        moves=(Move("api", "hook", "posts", "Calls `https://x.org/a_b`"),),
     ).render()
-    assert "| 1 | Calls &grave;www.x.org/a_b&grave; |" in drawn
+    assert "| 1 | Calls &grave;https://x.org/a_b&grave; |" in drawn
+
+
+def test_boundary_key_table_escapes_text_github_does_not_link() -> None:
+    drawn = Boundary(
+        name="Service",
+        inside={"api": Part("API"), "disk": Part("Disk")},
+        moves=(Move("api", "disk", "copies", "Copies /srv/www.__init__.py"),),
+    ).render()
+    assert "| 1 | Copies /srv/www.\\_\\_init\\_\\_.py |" in drawn
