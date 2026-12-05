@@ -87,11 +87,20 @@ class DecisionFlow:
         if repeated:
             message = f"{', '.join(repeated)} names two nodes: give each its own id"
             raise ValueError(message)
+        for each in self._arrows().values():
+            for arrow in each:
+                if arrow.target not in names:
+                    where = (
+                        f"{arrow.source}.then"
+                        if arrow.answer is None
+                        else f"{arrow.source}.answers.{arrow.answer}"
+                    )
+                    message = (
+                        f"{where} leads to {arrow.target}, "
+                        f"but no question, step or outcome is named {arrow.target}"
+                    )
+                    raise ValueError(message)
         reaches = self._reaches()
-        unknown = sorted(set[str]().union(*reaches.values()) - reaches.keys())
-        if unknown:
-            message = f"no question, step or outcome is named {', '.join(unknown)}"
-            raise ValueError(message)
         unreachable = [name for name in reaches if name not in self._reading_order()]
         if unreachable:
             message = f"nothing leads to {', '.join(unreachable)}"

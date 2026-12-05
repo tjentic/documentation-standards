@@ -46,7 +46,10 @@ def test_render_is_the_same_whatever_order_the_spec_lists_nodes_in() -> None:
 
 
 def test_decision_flow_refuses_an_answer_leading_nowhere() -> None:
-    with pytest.raises(ValueError, match="no question, step or outcome is named fix"):
+    with pytest.raises(
+        ValueError,
+        match=r"passed\.answers\.no leads to fix",
+    ):
         _flow({"merge": Outcome("Merge it")})
 
 

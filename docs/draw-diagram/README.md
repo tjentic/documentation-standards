@@ -13,7 +13,7 @@
 
 ## Run it
 
-You need [uv](https://docs.astral.sh/uv/). Write the spec to a file, or pipe
+You need [uv](https://docs.astral.sh/uv/) and Git. Write the spec to a file, or pipe
 it in with `-`, and paste what it prints into the page:
 
 ```sh

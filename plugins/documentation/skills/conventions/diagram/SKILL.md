@@ -22,7 +22,7 @@ Draw a process whose steps run in parallel as a `sequenceDiagram` with `par` blo
 
 ## Drawing a flowchart
 
-Draw both flowchart kinds with `draw-diagram`: write the spec, run it, and paste what it prints. Put the spec under the diagram in a `<details>` block summarised "Diagram spec", and change a diagram by editing its spec and drawing it again.
+Draw both flowchart kinds with `draw-diagram`: write the spec, run it, and paste what it prints. Put the spec under the diagram in a `<details>` block summarised "Diagram spec", and change a diagram by editing its spec and drawing it again. A spec's ids are a letter, then letters, digits or `_`; a question has at least two answers; the start reaches every node, and every node reaches an outcome.
 
 ```sh
 uvx --from "git+https://github.com/tjentic/documentation-standards#subdirectory=packages/draw-diagram" draw-diagram spec.toml

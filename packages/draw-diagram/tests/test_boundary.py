@@ -60,7 +60,9 @@ def test_render_places_parts_in_the_order_the_moves_reach_them() -> None:
 
 
 def test_boundary_refuses_a_move_to_an_unknown_part() -> None:
-    with pytest.raises(ValueError, match="no part is named shop"):
+    with pytest.raises(
+        ValueError, match=r"move \d+ names shop, but no part is named shop"
+    ):
         _boundary((*MOVES, Move("api", "shop", "x", "y")))
 
 

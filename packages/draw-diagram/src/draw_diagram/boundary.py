@@ -106,11 +106,12 @@ class Boundary:
         if reserved:
             message = f"{', '.join(reserved)} is used by the diagram: choose another id"
             raise ValueError(message)
+        for number, move in enumerate(self.moves, start=1):
+            for end in (move.source, move.target):
+                if end not in parts:
+                    message = f"move {number} names {end}, but no part is named {end}"
+                    raise ValueError(message)
         ends = self._order()
-        unknown = sorted({end for end in ends if end not in parts})
-        if unknown:
-            message = f"no part is named {', '.join(unknown)}"
-            raise ValueError(message)
         unused = [name for name in (*self.inside, *self.outside) if name not in ends]
         if unused:
             message = f"{', '.join(unused)} takes part in no move"

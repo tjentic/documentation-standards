@@ -30,7 +30,7 @@
 
 **Constraints:** running the builder needs uv and access to GitHub.
 
-- [ ] Pin the builder to a commit, or run it from `main` (owner: Tommy)
+**Decided:** pages run the builder from `main` (Tommy, 5 Dec 2026); pin it to a commit if a release breaks a page.
 
 ---
 
@@ -121,7 +121,10 @@ text = "A table or a list, no diagram"
    outcomes.fix = { text = "Fix it" }
    ```
 
-2. **They run `draw-diagram spec.toml`.** It prints a fenced block; its body, after the frontmatter:
+2. **They run `draw-diagram spec.toml`.** It prints a fenced block.
+
+   <details>
+   <summary>Its body, after the frontmatter</summary>
 
    ```text
    flowchart TB
@@ -134,6 +137,8 @@ text = "A table or a list, no diagram"
        checks -->|"yes"| merge
        checks -->|"no"| fix
    ```
+
+   </details>
 
 3. **They paste it into the page,** with the spec folded underneath, and GitHub draws it.
 
@@ -152,12 +157,20 @@ text = "A table or a list, no diagram"
 - **Types:** frozen slotted dataclasses, invariants in `__post_init__`; `Shape`, `PartKind`, `Side` and `Kind` enums carry their data.
 - **Dispatch:** `Kind` carries the diagram type a spec reads into.
 - **Errors:** `DrawDiagramError`, then `SpecError`, from TOML and cattrs errors; `main` prints it and exits 1.
-- **Public API:** the `draw-diagram` command; the modules are importable but unsupported.
+- **Public API:** the `draw-diagram` command, and `read_spec` with the diagram types it returns; `_mermaid` is internal.
 - **Dependency direction:** `command` → `spec` → `decision_flow`, `boundary` → `_mermaid`; no cycle.
 - **Behaviour owner:** each diagram type checks and renders itself; `Diagram` is the protocol `spec` returns.
 - **Absence:** none; every failure raises.
 - **Entry point:** `draw-diagram`, which reads only its argument or standard input.
-- **Dependencies:** `cattrs` 26.2.1, which fills plain dataclasses. `mermaid-py` 0.9.0 orders `classDef`s by set and can't write the frontmatter; `python-mermaid` ships mypy at runtime; `mermaid-builder` is unmaintained; `pydantic` needs config on the domain classes.
+- **Dependencies**, observed on PyPI, GitHub and pypistats on 5 Dec 2026:
+
+  | Package | Latest release | Last commit | Downloads a month | Verdict |
+  | --- | --- | --- | --- | --- |
+  | `cattrs` | 26.2.1, 26 Sep 2026 | 26 Nov 2026 | 36 million | **Chosen:** fills plain dataclasses |
+  | `pydantic` | 2.14.4, 19 Nov 2026 | 5 Dec 2026 | 1.2 billion | Needs its own config on the domain classes |
+  | `mermaid-py` | 0.9.0, 16 Sep 2026 | 30 Nov 2026 | 131,000 | Orders `classDef`s by set; can't write the frontmatter |
+  | `python-mermaid` | 0.1.6, 8 Jun 2025 | no repository listed | not checked | Ships mypy at runtime |
+  | `mermaid-builder` | 0.0.3, 14 Jun 2024 | 22 Jun 2024 | not checked | Unmaintained |
 - **Toolchain:** mypy and pytest paths, the lockfile and a CI step for the installed command.
 
 </details>

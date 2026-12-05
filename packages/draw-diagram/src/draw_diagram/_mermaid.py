@@ -17,10 +17,7 @@ config:
 ---"""
 _ID = re.compile(r"[A-Za-z][A-Za-z0-9_]*")
 _AUTOLINK = re.compile(r"(?<=www)\.|:(?=//)", re.IGNORECASE)
-_KEYWORD = re.compile(
-    r"d(?=irection)|s(?=tyle)|c(?=lassdef)|(?<=fa):(?=fa-)|(?<=fa[bklrs]):(?=fa-)",
-    re.IGNORECASE,
-)
+_KEYWORD = re.compile(r"d(?=irection)|s(?=tyle)|c(?=lassdef)", re.IGNORECASE)
 _KEYWORDS = frozenset(
     {
         "accdescr",
@@ -105,7 +102,8 @@ def label(text: str, width: int) -> str:
         each for each in range(1, width + 1) if len(_wrap(words, each)) <= count
     )
     # Mermaid 11.17.1 shows Markdown, list markers and links in a label as typed;
-    # only keywords, icon syntax and the characters in _ESCAPES change a label.
+    # only keywords and the characters in _ESCAPES change a label; encoding : also
+    # breaks icon syntax such as fa:fa-lock.
     lines = (
         _KEYWORD.sub(lambda match: f"#{ord(match[0])};", line.translate(_ESCAPES))
         for line in _wrap(words, narrowest)
@@ -114,7 +112,11 @@ def label(text: str, width: int) -> str:
 
 
 def cell(text: str) -> str:
-    """Escape text for a Markdown table cell that GitHub shows as written, unlinked."""
+    """Escape text for a Markdown table cell that GitHub shows as written.
+
+    Web addresses stay unlinked text. GitHub still links an email address, showing
+    it as written, and draws an emoji shortcode such as :lock: whatever the escape.
+    """
     escaped = " ".join(text.split()).translate(_CELL_ESCAPES)
     return _AUTOLINK.sub(lambda match: f"&#{ord(match[0])};", escaped)
 
