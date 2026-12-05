@@ -7,7 +7,7 @@ description: Apply the diagram convention when deciding whether a page needs a d
 
 Owns when a page gets a diagram and how it is drawn.
 
-Draw a diagram only for what prose or a table cannot show: which parts take part, where data lives, what moves between them in order, and which answers lead where. Put a linear sequence of stages or environments in a table, and a worked example in numbered steps, as the [page layout convention](../page-layout/SKILL.md) says. A project's README always gets one, as the [repository README convention](../repository-readme/SKILL.md) says.
+Draw a diagram only for what prose or a table cannot show: which parts take part, where data lives, what moves between them in order, which answers lead where, and which states follow which. Put a linear sequence of stages or environments in a table, and a worked example in numbered steps, as the [page layout convention](../page-layout/SKILL.md) says. A project's README always gets one, as the [repository README convention](../repository-readme/SKILL.md) says.
 
 Write each diagram in a fenced `mermaid` block and choose its kind by what it shows. A flowchart's source is its spec; any other diagram's is its block.
 
