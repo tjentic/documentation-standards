@@ -95,7 +95,10 @@ def _kind(value: object) -> Kind:
 
 
 def _say(error: BaseException, type_: type | None) -> str:
-    """Give a check's own message, and cattrs' wording for everything else."""
+    """Give a check's own message, the choices for an enum, and cattrs' wording."""
+    if isinstance(type_, type) and issubclass(type_, Enum):
+        choices = ", ".join(f"`{each.value}`" for each in type_)
+        return f"use one of {choices}"
     if type(error) is ValueError:
         return str(error)
     return format_exception(error, type_)
