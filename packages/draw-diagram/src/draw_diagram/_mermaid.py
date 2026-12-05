@@ -16,8 +16,8 @@ config:
     wrappingWidth: 400
 ---"""
 _ID = re.compile(r"[A-Za-z][A-Za-z0-9_]*")
-_KEYWORD = re.compile(r"d(?=irection)|s(?=tyle)|c(?=lassdef)", re.IGNORECASE)
-_LIST_MARKER = re.compile(r"^(?:\d+(\.)|[-*+])(?=\s)")
+_KEYWORD = re.compile(r"d(?=irection)|s(?=tyle)|c(?=lassdef)|:(?=//)", re.IGNORECASE)
+_LIST_MARKER = re.compile(r"^(?:\d+[.)]|[-*+])(?=\s|$)")
 _KEYWORDS = frozenset(
     {
         "accdescr",
@@ -52,6 +52,13 @@ _ESCAPES = str.maketrans(
         ">": "#gt;",
         "`": "#96;",
         "|": "#124;",
+        "*": "#42;",
+        "_": "#95;",
+        "~": "#126;",
+        "[": "#91;",
+        "]": "#93;",
+        "(": "#40;",
+        ")": "#41;",
     }
 )
 
@@ -78,8 +85,8 @@ def check_id(value: str) -> None:
     if not _ID.fullmatch(value):
         message = f"`{value}` is not an id: use a letter, then letters, digits or _"
         raise ValueError(message)
-    if value.lower() in _KEYWORDS:
-        message = f"`{value}` is a Mermaid keyword: choose another id"
+    if value.lower().startswith(tuple(_KEYWORDS)):
+        message = f"`{value}` starts with a Mermaid keyword: choose another id"
         raise ValueError(message)
 
 
