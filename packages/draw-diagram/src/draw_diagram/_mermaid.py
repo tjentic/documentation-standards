@@ -44,6 +44,7 @@ _KEYWORDS = frozenset(
 _ESCAPES = str.maketrans(
     {
         "#": "#35;",
+        ":": "#58;",
         "$": "#36;",
         "%": "#37;",
         "{": "#123;",
