@@ -29,7 +29,7 @@ flowchart TB
 | --- | --- |
 | 1 | The developer submits an order over HTTP |
 | 2 | The API writes the order |
-| 3 | The API asks billing \\| to charge orders/\\<id\\> \\& \\*every\\* \\`run\\` |
+| 3 | The API asks billing \\| to charge \\<id\\> \\& \\*every\\* \\`run\\` \\$x\\$ |
 """
 
 
@@ -49,7 +49,7 @@ MOVES = (
         "api",
         "bill",
         "bills it",
-        "The API asks billing | to charge orders/<id> & *every* `run`",
+        "The API asks billing | to charge <id> & *every* `run` $x$",
     ),
 )
 

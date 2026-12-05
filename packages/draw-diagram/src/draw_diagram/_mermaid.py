@@ -16,6 +16,7 @@ config:
     wrappingWidth: 400
 ---"""
 _ID = re.compile(r"[A-Za-z][A-Za-z0-9_]*")
+_DIRECTION = re.compile(r"d(?=irection)", re.IGNORECASE)
 _KEYWORDS = frozenset(
     {
         "accdescr",
@@ -39,6 +40,7 @@ _KEYWORDS = frozenset(
 _ESCAPES = str.maketrans(
     {
         "#": "#35;",
+        "$": "#36;",
         "\\": "#92;",
         "&": "#38;",
         '"': "#quot;",
@@ -49,7 +51,7 @@ _ESCAPES = str.maketrans(
     }
 )
 
-_CELL_ESCAPES = str.maketrans({each: f"\\{each}" for each in "\\`*_[]<>&|~!#"})
+_CELL_ESCAPES = str.maketrans({each: f"\\{each}" for each in "\\`*_[]<>&|~!#$"})
 
 
 class Shape(Enum):
@@ -91,7 +93,11 @@ def label(text: str, width: int) -> str:
     narrowest = next(
         each for each in range(1, width + 1) if len(_wrap(words, each)) <= count
     )
-    return "<br>".join(line.translate(_ESCAPES) for line in _wrap(words, narrowest))
+    lines = (
+        _DIRECTION.sub(lambda match: f"#{ord(match[0])};", line.translate(_ESCAPES))
+        for line in _wrap(words, narrowest)
+    )
+    return "<br>".join(lines)
 
 
 def cell(text: str) -> str:

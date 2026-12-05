@@ -104,6 +104,8 @@ def _one_outcome(text: str, name: str = "done") -> DecisionFlow:
         ('say "#1" <b> `x` | y', "say #quot;#35;1#quot; #lt;b#gt; #96;x#96; #124; y"),
         ("Replace &lt; here", "Replace #38;lt; here"),
         ("Open C:\\new", "Open C:#92;new"),
+        ("Costs $5", "Costs #36;5"),
+        ("Set direction LR", "Set #100;irection LR"),
     ],
 )
 def test_render_wraps_evenly_and_escapes_mermaid_syntax(text: str, drawn: str) -> None:
