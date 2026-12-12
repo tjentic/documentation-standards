@@ -1,6 +1,6 @@
 ---
 name: review
-description: Review a documentation or agent-metadata-only change in one pass for accuracy, contradiction, ownership, concision, dangling references, and followability.
+description: Use when reviewing a change that touches only documentation or agent metadata, such as Markdown pages, skills or instruction files.
 ---
 
 # Review a documentation change

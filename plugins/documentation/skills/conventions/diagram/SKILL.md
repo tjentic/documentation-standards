@@ -1,6 +1,6 @@
 ---
 name: diagram
-description: Apply the diagram convention when deciding whether a page needs a diagram, or when drawing or reviewing a Mermaid diagram.
+description: Use when adding, drawing or reviewing a Mermaid diagram, or deciding whether a Markdown page needs one.
 ---
 
 # Diagram

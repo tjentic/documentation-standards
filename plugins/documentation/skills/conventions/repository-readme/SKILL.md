@@ -1,6 +1,6 @@
 ---
 name: repository-readme
-description: Apply the repository README convention when writing or reviewing a root README, or moving setup instructions and examples into task guides.
+description: Use when writing, editing or reviewing a repository's root README.md, or moving setup steps and examples out of it into task guides.
 ---
 
 # Repository README

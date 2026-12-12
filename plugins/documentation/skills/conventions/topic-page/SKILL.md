@@ -1,6 +1,6 @@
 ---
 name: topic-page
-description: Apply the topic page convention when writing, updating, or reviewing a page under docs/ that explains how the project works, such as docs/<topic>/README.md.
+description: Use when writing, updating or reviewing a page under docs/, such as docs/[topic]/README.md, that explains how the project works or walks through a task.
 ---
 
 # Topic page
