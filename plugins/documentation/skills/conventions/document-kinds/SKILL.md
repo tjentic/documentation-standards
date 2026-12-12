@@ -1,6 +1,6 @@
 ---
 name: document-kinds
-description: Apply the document kinds convention when deciding which kind of document a piece of writing is, where it lives, who owns its rules, or when it is deleted or frozen.
+description: Use when creating a Markdown document, or deciding which kind of document a piece of writing is, where it lives, who owns its rules, or when to delete or freeze it.
 ---
 
 # Document kinds

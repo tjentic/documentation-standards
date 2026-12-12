@@ -1,6 +1,6 @@
 ---
 name: guidance
-description: Apply the guidance convention when writing or reviewing standards, contributor guides, or agent instruction files, or when deciding which document should own a rule.
+description: Use when writing or reviewing a rule in a standard, skill, contributor guide or agent instruction file, or deciding which document owns a rule.
 ---
 
 # Guidance documents

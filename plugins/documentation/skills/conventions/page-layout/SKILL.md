@@ -1,6 +1,6 @@
 ---
 name: page-layout
-description: Apply the page layout convention when writing, restructuring, or reviewing a vision, requirements, design, or decision page.
+description: Use when writing, restructuring or reviewing a vision, requirements, design or decision page.
 ---
 
 # Page layout
