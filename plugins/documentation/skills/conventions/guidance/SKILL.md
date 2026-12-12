@@ -1,6 +1,6 @@
 ---
 name: guidance
-description: Use when writing or reviewing a rule in a standard, skill, contributor guide or agent instruction file, or deciding which document owns a rule.
+description: Use when writing, editing or reviewing a standard, skill, contributor guide, agent instruction file or working note such as a handoff, or a rule in one, or deciding which document owns a rule.
 ---
 
 # Guidance documents
