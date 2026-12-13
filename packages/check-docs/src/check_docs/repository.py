@@ -19,8 +19,8 @@ WORKING = frozenset({"plans", "reviews"})
 # under docs/ describes the project as it is and has none.
 STATUSES = frozenset({"proposed", "accepted"})
 # Words older design pages still carry.
-STATUS_ALIASES = frozenset({"built", "superseded", "withdrawn", "agreed", "shipped"})
-DESIGN_STATUSES = STATUSES | STATUS_ALIASES
+OLDER_STATUSES = frozenset({"built", "superseded", "withdrawn", "agreed", "shipped"})
+DESIGN_STATUSES = STATUSES | OLDER_STATUSES
 # The first word after any "Status" label, as a badge's alt text may carry, unless
 # a hyphen joins it to another word, as in "Built-in". "Proposed-2026-12-01" counts.
 FIRST_WORD = re.compile(r"\W*(?:status\W+)?(\w+)(?!\w|-[^\W\d])", re.IGNORECASE)

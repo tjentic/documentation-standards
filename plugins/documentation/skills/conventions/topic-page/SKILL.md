@@ -16,7 +16,7 @@ Owns pages under `docs/` that explain how the project works today.
 ````markdown
 # Export
 
-(The decision flow from the design, drawn again by `draw-diagram`.)
+(The decision flow of what shipped, drawn by `draw-diagram`.)
 
 1. **The job writes each order to `orders.csv` once.**
 2. **A failed run retries from the last order written.**

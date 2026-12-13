@@ -13,7 +13,7 @@ Owns the layout of a vision, requirements, design or decision page, as the [docu
 - Show one example each of what the reader will see: the output, the saved data or the command.
 - Put items of the same shape, such as options, problems, decisions, risks or owners, in a table whose headers name the comparison. Use bullets for short independent points, and break any paragraph or bullet longer than three lines. Put option detail and question-and-answer pairs in `<details>` blocks, each summarised by its question or topic. Draw any flow by the [diagram convention](../diagram/SKILL.md).
 - Lay out a full design as below. A brief is one page, with numbered sections or a glossary only where it needs them, as [`design:approach`](https://github.com/tjentic/design-standards/blob/main/plugins/design/skills/conventions/approach/SKILL.md) says.
-- Give each requirements, design or decision page one of the statuses `design:approach` owns, Proposed or Accepted, with the date it took it. The vision carries none: its changes are dated decisions.
+- Give each requirements, design or decision page in the repository one of the statuses `design:approach` owns, Proposed or Accepted, with the date it took it; one in an employer home takes the status its team's lifecycle gives. The vision carries none: its changes are dated decisions.
 - List open questions as a task list with an owner each. Put the glossary last, then the sources and the date they were read.
 
 ````markdown
