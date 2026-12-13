@@ -20,6 +20,8 @@ it in with `-`, and paste what it prints into the page:
 uvx --from "git+https://github.com/tjentic/documentation-standards#subdirectory=packages/draw-diagram" draw-diagram spec.toml
 ```
 
+- It runs the builder from `main`. If a change there breaks a page, add
+  `@<commit>` after the repository address to pin a working commit.
 - It exits 0 when it drew the diagram.
 - It exits 1 with the reason when it couldn't, such as an answer leading to a
   node that doesn't exist, or a path that never reaches an outcome.
