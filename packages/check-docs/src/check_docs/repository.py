@@ -15,11 +15,11 @@ from check_docs.errors import CheckDocsError
 LOADED = frozenset({"AGENTS.md", "CLAUDE.md", "SKILL.md"})
 # Plans and review notes are deleted once spent, so their dead links only warn.
 WORKING = frozenset({"plans", "reviews"})
-# The five statuses design:approach gives a requirements or design page. A page
+# The statuses design:approach gives a requirements or design page. A page
 # under docs/ describes the project as it is and has none.
-STATUSES = frozenset({"proposed", "accepted", "built", "superseded", "withdrawn"})
-# Words pages written before the five were fixed still carry.
-STATUS_ALIASES = frozenset({"agreed", "shipped"})
+STATUSES = frozenset({"proposed", "accepted"})
+# Words older design pages still carry.
+STATUS_ALIASES = frozenset({"built", "superseded", "withdrawn", "agreed", "shipped"})
 DESIGN_STATUSES = STATUSES | STATUS_ALIASES
 # The first word after any "Status" label, as a badge's alt text may carry, unless
 # a hyphen joins it to another word, as in "Built-in". "Proposed-2026-12-01" counts.
