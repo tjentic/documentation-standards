@@ -15,9 +15,9 @@
   [topic page convention](../../plugins/documentation/skills/conventions/topic-page/SKILL.md)
   asks. A page is a design when a table above its first heading after the
   title has a `Status` body row, as in a facts table under `| Fact | Value |`,
-  whose value starts with one of the five statuses `design:approach` defines:
-  Proposed, Accepted, Built, Superseded or Withdrawn. The older words Agreed and
-  Shipped count too, as aliases. The error names the line; move the page to `designs/`.
+  whose value starts with one of the statuses `design:approach` defines,
+  Proposed or Accepted, or one of the older words Built, Superseded, Withdrawn,
+  Agreed or Shipped. The error names the line; move the page to `designs/`.
 
 A problem in `plans/` or `reviews/` is a warning, because those working
 documents are deleted once spent. Every other problem is an error. The command
