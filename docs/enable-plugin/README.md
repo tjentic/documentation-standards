@@ -12,7 +12,7 @@ README you want reviewed.
 
 ## Install from the marketplace
 
-Every tjentic plugin is installed from one marketplace, `tjentic/marketplace`,
+Every tjentic plugin is installed from one marketplace, `tommystandards/marketplace`,
 as `<name>@tjentic`. The marketplace pins the commit of each plugin. This
 repository publishes no marketplace of its own, and its plugin lives at
 `plugins/documentation/`.
@@ -21,7 +21,7 @@ repository publishes no marketplace of its own, and its plugin lives at
   consuming project:
 
   ```sh
-  claude plugin marketplace add tjentic/marketplace
+  claude plugin marketplace add tommystandards/marketplace
   claude plugin install documentation@tjentic --scope local
   ```
 
@@ -29,7 +29,7 @@ repository publishes no marketplace of its own, and its plugin lives at
 - **Codex.** Register the marketplace once, then add the plugin:
 
   ```sh
-  codex plugin marketplace add tjentic/marketplace
+  codex plugin marketplace add tommystandards/marketplace
   codex plugin add documentation@tjentic
   ```
 
@@ -41,13 +41,13 @@ repository publishes no marketplace of its own, and its plugin lives at
 
 A project can select the plugin in both hosts' project files with
 `repo-standards apply . --select documentation` from
-[plugin-template](https://github.com/tjentic/plugin-template). Documentation
+[plugin-template](https://github.com/tommystandards/plugin-template). Documentation
 is never detected from files, because every repository has Markdown, so it is
 always selected by name.
 
 New plugins are registered in
-[`plugins.toml`](https://github.com/tjentic/marketplace/blob/main/plugins.toml)
-in `tjentic/marketplace`.
+[`plugins.toml`](https://github.com/tommystandards/marketplace/blob/main/plugins.toml)
+in `tommystandards/marketplace`.
 
 Each convention lives in full in its [skill](../../plugins/documentation/skills/),
 which guides a README, page layout, diagram, guidance or documentation review

@@ -27,7 +27,7 @@ Run it from the repository root. It exits 0 when there are no errors, 1 when
 there are, and 2 when it cannot run, for example outside a Git repository.
 
 ```sh
-uv tool run --from "git+https://github.com/tjentic/documentation-standards.git@COMMIT#subdirectory=packages/check-docs" check-docs --root .
+uv tool run --from "git+https://github.com/tommystandards/documentation-standards.git@COMMIT#subdirectory=packages/check-docs" check-docs --root .
 ```
 
 Replace `COMMIT` with a full commit hash from this repository's `main`, and
