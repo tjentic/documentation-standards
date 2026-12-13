@@ -10,7 +10,7 @@ Owns pages under `docs/` that explain how the project works today.
 - Write for a reader, a person or an AI, in the present tense, describing what the default branch does.
 - Give each page one of two shapes, after [Diátaxis](https://diataxis.fr/). A task guide, such as `docs/<task>/README.md`, walks through one task: prerequisites, commands, expected output and troubleshooting. An explanation says how a part works and why: its mechanism and current limits. Keep each shape on its own page, with at most a line of the other.
 - Open an explanation with its main diagram where it has what the [diagram convention](../diagram/SKILL.md) says only a diagram shows, drawn to what shipped, then follow the step-by-step order the [page layout convention](../page-layout/SKILL.md) gives a design. Write in tables, bullets and code blocks; a sentence of prose may introduce them, and no paragraph runs past three lines.
-- Hold only how the project works now and why. State a current limit as a fact, such as "Export skips archived orders". Where a reader needs the why, give it in a few bullets on the page itself.
+- Hold only how the project works now and why, linking no design. State a current limit as a fact, such as "Export skips archived orders". Where a reader needs the why, give it in a few bullets on the page itself.
 - Update the page in the pull request that changes what it describes. For a change built from a design, each step's pull request writes what that step shipped, as `design:approach` says.
 
 ````markdown
