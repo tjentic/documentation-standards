@@ -17,7 +17,7 @@ You need [uv](https://docs.astral.sh/uv/) and Git. Write the spec to a file, or 
 it in with `-`, and paste what it prints into the page:
 
 ```sh
-uvx --from "git+https://github.com/tjentic/documentation-standards#subdirectory=packages/draw-diagram" draw-diagram spec.toml
+uvx --from "git+https://github.com/tommystandards/documentation-standards#subdirectory=packages/draw-diagram" draw-diagram spec.toml
 ```
 
 - It runs the builder from `main`. If a change there breaks a page, add
